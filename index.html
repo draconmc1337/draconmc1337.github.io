@@ -281,7 +281,7 @@ footer a:hover{color:var(--accent)}
     <div>
       <div class="eyebrow au d1">linux from scratch — rebuilt</div>
       <h1 class="htitle au d2">A minimal GNU/Linux<br>built <span class="pk">from source</span></h1>
-      <p class="hsub au d3">Lotus GNU/Linux is a source-based distro built on LFS 12.4. Every package is compiled, tracked, and managed by <code>lpm</code> — the Lotus Package Manager. SIMF philosophy: Simple Is More Functional.</p>
+      <p class="hsub au d3">Lotus GNU/Linux is a source-based distro built on LFS 12.4. Every package is compiled, tracked, and managed by <code>lpm</code> — the Lotus Package Manager. No systemd. No binary blobs. Everything from source.</p>
       <div class="hbtns au d4">
         <button class="btn btn-pk" onclick="showPage('downloads')">↓ Download</button>
         <button class="btn btn-gh" onclick="showPage('install')">→ Install Guide</button>
@@ -292,11 +292,13 @@ footer a:hover{color:var(--accent)}
       <div class="term">
         <div class="tbar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="ttitle">root@lotus ~ lpm</span></div>
         <div class="tbody">
-          <div><span class="tp">root@lotus</span> <span>lpm -bi llvm</span></div>
-          <div class="to">:: Proceed to build <span style="color:var(--text)">llvm</span>? [y/N] <span style="color:var(--text)">y</span></div>
-          <div class="to">:: Checking dependencies... <span class="tok">done</span></div>
-          <div class="to">:: Installing sources... <span class="tok">done</span></div>
-          <div class="to">:: Building <span style="color:var(--text)">llvm</span>...</div>
+          <div><span class="tp">root@lotus</span> <span>lpm -S hyprland</span></div>
+          <div class="to">:: Fetching pkgbuild_hyprland... <span class="tok">lotus/</span></div>
+          <div class="to">  src  package              version</div>
+          <div class="to">  Y    hyprland             0.49.0</div>
+          <div class="to">  Y      wayland            1.23.1</div>
+          <div class="to">  Y      libinput           1.27.0</div>
+          <div class="to">Proceed with installation? [Y/N] <span style="color:var(--text)">y</span></div>
           <div id="pbar" class="tdim">   [░░░░░░░░░░░░░░░░░░░░] 0%</div>
           <div><span class="tp">root@lotus</span> <span class="cursor"></span></div>
         </div>
@@ -304,7 +306,7 @@ footer a:hover{color:var(--accent)}
     </div>
   </div>
   <div class="stats au d5">
-    <div class="stat"><span class="sn">1.0</span><span class="sl">stable release</span></div>
+    <div class="stat"><span class="sn">1.0.0</span><span class="sl">alpha release</span></div>
     <div class="stat"><span class="sn">LFS</span><span class="sl">base system</span></div>
     <div class="stat"><span class="sn">lpm</span><span class="sl">package manager</span></div>
     <div class="stat"><span class="sn">SIMF</span><span class="sl">design philosophy</span></div>
@@ -313,34 +315,35 @@ footer a:hover{color:var(--accent)}
 
 <!-- ══════════════ DOWNLOADS ══════════════ -->
 <section id="downloads" class="page">
-  <div class="sh reveal"><div class="sh-lbl">get lotus gnu/linux</div><div class="sh-ttl">Downloads</div><div class="sh-dsc">Pre-built ISO images and rootfs tarballs for Lotus GNU/Linux 1.0 Stable.</div></div>
+  <div class="sh reveal"><div class="sh-lbl">get lotus gnu/linux</div><div class="sh-ttl">Downloads</div><div class="sh-dsc">Rootfs tarball and lpm source for Lotus GNU/Linux 1.0.0-alpha. Full ISO coming with 1.0.0-stable.</div></div>
   <div class="dl-grid reveal">
     <div class="card">
-      <div class="dl-head"><div class="dl-name">Lotus GNU/Linux ISO</div><span class="badge stable">1.0 stable</span></div>
-      <p class="dl-desc">Bootable ISO with GRUB (BIOS + UEFI). Pre-built system — boot and use immediately, no compilation required.</p>
-      <div class="dl-meta"><span>📦 ~600 MB</span><span>🏗 x86_64</span><span>🔑 SHA256</span></div>
-      <div class="dl-act"><button class="btn btn-pk">↓ Download ISO</button><button class="btn btn-gh">checksum</button></div>
+      <div class="dl-head"><div class="dl-name">lotus-rootfs</div><span class="badge beta">1.0.0-alpha</span></div>
+      <p class="dl-desc">Pre-built root filesystem tarball with dinit. Extract to a partition, configure bootloader, install packages with lpm. Coming soon.</p>
+      <div class="dl-meta"><span>📦 ~400 MB</span><span>🏗 x86_64</span><span>🔑 SHA256</span></div>
+      <div class="dl-act"><button class="btn btn-pk" onclick="window.open('https://github.com/draconmc1337/lotus-repository/releases','_blank')">↓ Download RootFS</button><button class="btn btn-gh">checksum</button></div>
     </div>
     <div class="card">
-      <div class="dl-head"><div class="dl-name">RootFS — dinit</div><span class="badge stable">1.0 stable</span></div>
-      <p class="dl-desc">Pre-built root filesystem tarball with dinit. Extract to a partition, configure bootloader, done. Everything already compiled.</p>
-      <div class="dl-meta"><span>📦 ~400 MB</span><span>🏗 x86_64</span><span>🔑 SHA256</span></div>
-      <div class="dl-act"><button class="btn btn-pk">↓ Download RootFS</button><button class="btn btn-gh">checksum</button></div>
+      <div class="dl-head"><div class="dl-name">lpm source</div><span class="badge beta">1.1.0-alpha</span></div>
+      <p class="dl-desc">Lotus Package Manager source code. Build from source on any LFS system. C, no dependencies beyond glibc and gcc.</p>
+      <div class="dl-meta"><span>📦 ~50 KB</span><span>🏗 x86_64</span><span>🔑 SHA256</span></div>
+      <div class="dl-act"><button class="btn btn-pk" onclick="window.open('https://github.com/draconmc1337/lpm','_blank')">↓ View on GitHub</button><button class="btn btn-gh" onclick="window.open('https://github.com/draconmc1337/lotus-repository','_blank')">repository</button></div>
     </div>
   </div>
   <div class="reveal">
     <div style="font-family:var(--fm);font-size:.63rem;color:var(--text2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.55rem">rootfs quick extract</div>
     <div class="cmd"><span class="c"># download rootfs</span>
-wget https://www.lotuslinux.org/Downloads/lotuslinux-rootfs-dinit-v1.0-stable.tar.xz
+wget https://github.com/draconmc1337/lotus-repository/releases/download/1.0.0-alpha/lotus-rootfs-1.0.0-alpha-x86_64.tar.xz
 <span class="c"># extract to mounted partition</span>
-tar -xpf lotuslinux-rootfs-dinit-v1.0-stable.tar.xz -C /mnt/lotus
-<span class="c"># all binaries already in /usr/bin, /usr/lib — ready to use</span></div>
+tar -xpf lotus-rootfs-1.0.0-alpha-x86_64.tar.xz -C /mnt/lotus
+<span class="c"># chroot and install packages with lpm</span>
+lpm -S wget curl cmake dinit hyprland</div>
   </div>
 </section>
 
 <!-- ══════════════ PACKAGES ══════════════ -->
 <section id="packages" class="page">
-  <div class="sh reveal"><div class="sh-lbl">lotus package repository</div><div class="sh-ttl">Packages</div><div class="sh-dsc">More than 500 packages from LFS 12.4, BLFS 12.4, and Window managers,Desktop environment,etc... Download PKGBUILD → <code>lpm -bi &lt;name&gt;</code></div></div>
+  <div class="sh reveal"><div class="sh-lbl">lotus package repository</div><div class="sh-ttl">Packages</div><div class="sh-dsc">Packages from LFS 12.4, BLFS 12.4, and custom lotus packages. Install with <code>lpm -S &lt;name&gt;</code> — auto-resolves dependencies.</div></div>
   <div class="sr reveal">
     <input type="text" id="ps" placeholder="search packages..." oninput="filterP(this.value)">
     <select id="pcat" onchange="filterP(document.getElementById('ps').value)" style="background:var(--bg2);border:1px solid var(--border);color:var(--text2);font-family:var(--fm);font-size:.75rem;padding:.42rem .7rem;border-radius:var(--r);outline:none;cursor:pointer">
@@ -363,7 +366,7 @@ tar -xpf lotuslinux-rootfs-dinit-v1.0-stable.tar.xz -C /mnt/lotus
 
 <!-- ══════════════ INSTALL GUIDE ══════════════ -->
 <section id="install" class="page">
-  <div class="sh reveal"><div class="sh-lbl">lotus gnu/linux 1.0 stable</div><div class="sh-ttl">Installation Guide</div><div class="sh-dsc">Assumes familiarity with disk partitioning, chroot environments, and bootloader configuration.</div></div>
+  <div class="sh reveal"><div class="sh-lbl">lotus gnu/linux 1.0.0-alpha</div><div class="sh-ttl">Installation Guide</div><div class="sh-dsc">Assumes familiarity with disk partitioning, chroot environments, and bootloader configuration.</div></div>
 
   <div class="wiki-wrap reveal">
     <div class="wiki-side">
@@ -424,10 +427,10 @@ mount /dev/sdXa /mnt/lotus/boot/efi</div>
         <h2>II. Root Filesystem Installation</h2>
         <p>The rootfs is a <strong>pre-built system</strong> — GCC, glibc, LLVM, Python, and all LFS/BLFS packages already compiled and installed in <code>/usr/bin</code>, <code>/usr/lib</code>. No compilation required.</p>
         <h3>Download rootfs</h3>
-        <div class="cmd">wget https://www.lotuslinux.org/Downloads/lotuslinux-rootfs-dinit-v1.0-stable.tar.xz</div>
+        <div class="cmd">wget https://www.lotuslinux.org/Downloads/lotuslinux-rootfs-sysvinit-v1.0-stable.tar.xz</div>
         <h3>Move and extract</h3>
-        <div class="cmd">mv lotuslinux-rootfs-dinit-v1.0-stable.tar.xz /mnt/lotus
-tar -xpf /mnt/lotus/lotuslinux-rootfs-dinit-v1.0-stable.tar.xz -C /mnt/lotus</div>
+        <div class="cmd">mv lotuslinux-rootfs-sysvinit-v1.0-stable.tar.xz /mnt/lotus
+tar -xpf /mnt/lotus/lotuslinux-rootfs-sysvinit-v1.0-stable.tar.xz -C /mnt/lotus</div>
         <h3>Prepare networking for chroot</h3>
         <div class="cmd">cp /etc/resolv.conf /mnt/lotus/etc/</div>
         <h3>Install LPM</h3>
@@ -649,12 +652,12 @@ echo "lotus" > /etc/hostname</div>
 <p style="color:var(--text2);font-size:.88rem;margin-bottom:1rem">Honest answer: because I wanted to understand exactly what's running on my machine. Most distros abstract away the build process entirely. You <code style="font-family:var(--fm);font-size:.82em;color:var(--accent3)">apt install</code> something and it works — but you're trusting a chain of people you've never met. LFS breaks that chain.</p>
 
 <h2 style="font-family:var(--fm);font-size:.95rem;color:var(--accent);margin:1.5rem 0 .6rem">lpm — the Lotus Package Manager</h2>
-<p style="color:var(--text2);font-size:.88rem;margin-bottom:.8rem">lpm is the piece I'm most proud of. ~450 lines of bash, handles the full package lifecycle. 80% written by hand, 20% AI-assisted for fixes and edge cases. The design decisions and architecture are deliberate.</p>
-<div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:.85rem 1rem;font-family:var(--fm);font-size:.75rem;line-height:1.9;color:var(--text);margin:.5rem 0 1rem;overflow-x:auto">lpm -b  &lt;pkg&gt;   <span style="color:var(--text2)"># build from source</span>
-lpm -i  &lt;pkg&gt;   <span style="color:var(--text2)"># install</span>
-lpm -bi &lt;pkg&gt;   <span style="color:var(--text2)"># build and install</span>
-lpm -r  &lt;pkg&gt;   <span style="color:var(--text2)"># remove</span>
-lpm -l          <span style="color:var(--text2)"># list installed</span></div>
+<p style="color:var(--text2);font-size:.88rem;margin-bottom:.8rem">lpm is the piece I'm most proud of. Rewritten from bash to C in 1.1.0-alpha. Handles full package lifecycle with dependency resolver, topological sort, sha256 verification, and atomic downloads. The design decisions are deliberate.</p>
+<div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:.85rem 1rem;font-family:var(--fm);font-size:.75rem;line-height:1.9;color:var(--text);margin:.5rem 0 1rem;overflow-x:auto">lpm -S  &lt;pkg&gt;   <span style="color:var(--text2)"># fetch + resolve deps + build + install</span>
+lpm -Sy &lt;pkg&gt;   <span style="color:var(--text2)"># fetch PKGBUILD only</span>
+lpm -u          <span style="color:var(--text2)"># update all packages</span>
+lpm -r  &lt;pkg&gt;   <span style="color:var(--text2)"># remove package</span>
+lpm -D  &lt;pkg&gt;   <span style="color:var(--text2)"># show dependency tree</span></div>
 
 <h2 style="font-family:var(--fm);font-size:.95rem;color:var(--accent);margin:1.5rem 0 .6rem">What's in 1.0-stable</h2>
 <p style="color:var(--text2);font-size:.88rem;margin-bottom:.8rem">Full LFS 12.4 base + selected BLFS packages — all pre-built, ready to use:</p>
@@ -662,7 +665,7 @@ lpm -l          <span style="color:var(--text2)"># list installed</span></div>
 LLVM 20.1.8 + Clang · rustc 1.89.0
 Python 3.13.5 · CMake 4.1.0 · Ninja 1.12.1
 OpenSSL 3.5.0 · curl 8.15.0 · zlib 1.3.1
-bash 5.x · dinit · coreutils · util-linux</div>
+bash 5.x · sysvinit · coreutils · util-linux</div>
 
 <h2 style="font-family:var(--fm);font-size:.95rem;color:var(--accent);margin:1.5rem 0 .6rem">What's rough around the edges</h2>
 <p style="color:var(--text2);font-size:.88rem;margin-bottom:.5rem">No package repo yet — PKGBUILDs currently local only. That's 1.1 territory.</p>
@@ -735,7 +738,7 @@ LLVM_TARGETS_TO_BUILD="host;AMDGPU"  <span style="color:var(--text)">← skip un
   <div class="about-grid reveal">
     <div>
       <div class="ah3">what is lotus gnu/linux</div>
-      <p class="ap">A personal Linux distribution built entirely from source using Linux From Scratch 12.4. Every package compiled, tracked, and managed through <code>lpm</code>. Built by a high school student in January–February 2026.</p>
+      <p class="ap">A source-based Linux distribution built on LFS 12.4 with dinit init system. Every package compiled and managed by <code>lpm</code> — written in C by a 14-year-old developer.</p>
       <div class="ah3">design philosophy</div>
       <ul class="plist">
         <li>SIMF — Simple Is More Functional</li>
@@ -746,10 +749,10 @@ LLVM_TARGETS_TO_BUILD="host;AMDGPU"  <span style="color:var(--text)">← skip un
       </ul>
       <div class="ah3">roadmap</div>
       <ul class="plist">
-        <li>1.0 — Base system + lpm stable ✓</li>
-        <li>1.1 — Package repo at lotuslinux.org</li>
-        <li>1.2 — lpm -g (fetch pkgbuild from repo)</li>
-        <li>2.0 — Full 100% lpm-native system</li>
+        <li>1.0.0-alpha — lpm rewritten in C ✓</li>
+        <li>1.1.0-alpha — dep resolver + toposort + sha256 ✓</li>
+        <li>1.0.0-beta — stable, LFS chroot tested</li>
+        <li>1.0.0-stable — tháng 5-6/2026, full lpm-native</li>
       </ul>
     </div>
     <div>
@@ -759,14 +762,14 @@ LLVM_TARGETS_TO_BUILD="host;AMDGPU"  <span style="color:var(--text)">← skip un
         <div class="si"><div class="k">kernel</div><div class="v">Linux 6.15.x</div></div>
         <div class="si"><div class="k">libc</div><div class="v">glibc 2.41</div></div>
         <div class="si"><div class="k">compiler</div><div class="v">GCC 15.1 / LLVM 20.1.8</div></div>
-        <div class="si"><div class="k">pkgmgr</div><div class="v">lpm 0.1-stable</div></div>
+        <div class="si"><div class="k">pkgmgr</div><div class="v">lpm 1.1.0-alpha</div></div>
         <div class="si"><div class="k">init</div><div class="v">dinit</div></div>
         <div class="si"><div class="k">shell</div><div class="v">bash 5.x</div></div>
         <div class="si"><div class="k">arch</div><div class="v">x86_64</div></div>
       </div>
       <div class="ah3" style="margin-top:1rem">contact &amp; source</div>
       <p class="ap" style="font-family:var(--fm);font-size:.76rem;line-height:2.1">
-        github: <a href="#">github.com/lotuslinux</a><br>
+        github: <a href="https://github.com/draconmc1337" target="_blank">github.com/draconmc1337</a><br>
         email:&nbsp;&nbsp;<a href="#"><span class="__cf_email__" data-cfemail="dfbcb0b1abbebcab9fb3b0abaaacb3b6b1aaa7f1b0adb8">[email&#160;protected]</span></a><br>
         web:&nbsp;&nbsp;&nbsp;&nbsp;<a href="#">www.lotuslinux.org</a>
       </p>
@@ -777,7 +780,7 @@ LLVM_TARGETS_TO_BUILD="host;AMDGPU"  <span style="color:var(--text)">← skip un
 <footer>
   <span>© 2026 Lotus GNU/Linux</span>
   <span style="display:flex;gap:1.4rem"><a href="#">github</a><a href="#">wiki</a><a href="#">packages</a><a href="#">install guide</a></span>
-  <span style="font-family:var(--fm)">lpm 0.1-stable</span>
+  <span style="font-family:var(--fm)">lpm 1.1.0-alpha</span>
 </footer>
 
 <script>
@@ -857,7 +860,7 @@ var PKG_DATA = [
   ["util-linux",               "2.41.1",      "base",  "Miscellaneous system utilities"],
   ["e2fsprogs",                "1.47.3",      "base",  "Ext2/3/4 filesystem utilities"],
   ["sysklogd",                 "2.7.2",       "base",  "System logging daemon"],
-  ["dinit",                 "0.20.0",        "base",  "Lightweight service manager and init system."],
+  ["sysvinit",                 "3.14",        "base",  "System V init daemon"],
   ["lfs-bootscripts",          "20250827",    "base",  "LFS system boot scripts"],
   ["linux",                    "6.16.1",      "base",  "The Linux kernel"],
 
@@ -873,7 +876,7 @@ var PKG_DATA = [
   ["openssh",                  "10.0p1",      "extra", "OpenSSH connectivity tools"],
   ["p11-kit",                  "0.25.5",      "extra", "PKCS#11 module loading library"],
   ["polkit",                   "126",         "extra", "Policy framework for privileges"],
-  ["doas",                     "6.8.x",       "extra", "Execute commands as another user"],
+  ["sudo",                     "1.9.17p2",    "extra", "Execute commands as another user"],
   ["cyrus-sasl",               "2.1.28",      "extra", "SASL authentication library"],
   ["stunnel",                  "5.75",        "extra", "SSL tunneling wrapper"],
   ["btrfs-progs",              "6.16",        "extra", "Btrfs filesystem utilities"],
@@ -1039,7 +1042,7 @@ var PKG_DATA = [
   ["keepassxc",                "2.7.9",       "extra", "Password manager"],
   ["wine",                     "10.13",       "extra", "Windows compatibility layer"],
 
-  // ── lotus (Third-party packages,Window managers,Desktop Environment) ─────────────────────────────────────
+  // ── lotus (KDE Plasma + third-party) ─────────────────────────────────────
   ["qt6",                      "6.9.2",       "lotus", "Qt6 application framework"],
   ["kf6",                      "6.16.0",      "lotus", "KDE Frameworks 6"],
   ["plasma-desktop",           "6.4.3",       "lotus", "KDE Plasma desktop"],
@@ -1068,43 +1071,7 @@ var PKG_DATA = [
   ["ktorrent",                 "24.12.3",     "lotus", "KDE BitTorrent client"],
   ["kmail",                    "25.08.0",     "lotus", "KDE email client"],
   ["kdevelop",                 "25.08.0",     "lotus", "KDE IDE"],
-  ["lpm",                      "0.1",  "lotus", "Lotus Package Manager"],
-  ["lwm",                      "0.1",  "lotus", "Lotus Window Manager"],
-  ["hyprland", "0", "lotus", "Dynamic tiling Wayland compositor."],
- ["waybar", "0", "lotus", "Customizable Wayland status bar."],
- ["sway", "0", "lotus", "i3-compatible Wayland compositor."],
- ["neofetch", "7.1.0", "lotus", "Command-line system information tool."],
-
-[ "xfce4-panel", "0", "lotus", "Panel for the Xfce desktop."],
-["xfce4-session", "0", "lotus", "Session manager for Xfce."],
-["xfce4-settings", "0", "lotus", "Settings manager for Xfce."],
-["xfce4-appfinder", "0", "lotus", "Application launcher for Xfce."],
-["xfce4-power-manager", "0", "lotus", "Power manager for Xfce."],
-["xfce4-terminal", "0", "lotus", "Terminal emulator for Xfce."],
-["xfce4-notifyd", "0", "lotus", "Notification daemon for Xfce."],
-["xfce4-screenshooter", "0", "lotus", "Screenshot tool for Xfce."],
-["xfce4-taskmanager", "0", "lotus", "Task manager for Xfce."],
-["xfce4-systemload-plugin", "0", "lotus", "System load plugin for Xfce panel."],
-["xfce4-whiskermenu-plugin", "0", "lotus", "Application menu plugin for Xfce panel."],
-
-["lxde-common", "0", "lotus", "Common files for LXDE."],
-["lxsession", "0", "lotus", "Session manager for LXDE."],
-["lxpanel", "0", "lotus", "Panel for LXDE desktop."],
-["pcmanfm", "0", "lotus", "File manager for LXDE."],
-["openbox", "0", "lotus", "Lightweight stacking window manager."],
-["lxappearance", "0", "lotus", "GTK theme switcher."],
-["lxinput", "0", "lotus", "Input configuration tool for LXDE."],
-["lxrandr", "0", "lotus", "Monitor configuration tool for LXDE."],
-["lxterminal", "0", "lotus", "Terminal emulator for LXDE."],
-
-["lxqt-core", "0", "lotus", "Core components of LXQt desktop."],
-["lxqt-panel", "0", "lotus", "Panel for LXQt desktop."],
-["lxqt-session", "0", "lotus", "Session manager for LXQt."],
-["lxqt-config", "0", "lotus", "Configuration tools for LXQt."],
-["pcmanfm-qt", "0", "lotus", "Qt file manager for LXQt."],
-["lxqt-terminal", "0", "lotus", "Terminal emulator for LXQt."],
-["lxqt-runner", "0", "lotus", "Application launcher for LXQt."],
-["lxqt-powermanagement", "0", "lotus", "Power manager for LXQt."]
+  ["lpm",                      "1.1.0-alpha", "lotus", "Lotus Package Manager"],
 ]
 var PPP=20,page=1,filtered=PKG_DATA.slice();
 var SC={'base':'var(--accent)','extra':'var(--green)','lotus':'#a0b8e8'};
