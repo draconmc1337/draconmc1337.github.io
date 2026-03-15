@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lotus GNU/Linux</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #0d0b0c;
+  --bg2:     #131014;
+  --bg3:     #1a1620;
+  --bg4:     #201c28;
+  --border:  #2a2030;
+  --muted:   #3d3048;
+  --text:    #e8dde8;
+  --text2:   #8a7a90;
+  --accent:  #e8789a;
+  --accent2: #c45878;
+  --accent3: #f0a0b8;
+  --warn:    #d4a060;
+  --green:   #78b89a;
+  --red:     #c46868;
+  --fm: 'IBM Plex Mono', monospace;
+  --fs: 'IBM Plex Sans', sans-serif;
+  --nh: 54px;
+  --r: 3px;
+  --t: 0.18s ease;
+}
+[data-theme="light"] {
+  --bg:      #fdf7f9;
+  --bg2:     #f5eef2;
+  --bg3:     #ede4ea;
+  --bg4:     #e5dae4;
+  --border:  #ddd0d8;
+  --muted:   #c8b8c4;
+  --text:    #1a0e14;
+  --text2:   #7a5a6a;
+  --accent:  #c84870;
+  --accent2: #a03058;
+  --accent3: #e87898;
+  --warn:    #9a6820;
+  --green:   #488a68;
+  --red:     #9a3828;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fs);background:var(--bg);color:var(--text);font-size:15px;line-height:1.65;transition:background var(--t),color var(--t);overflow-x:hidden}
+a{color:var(--accent);text-decoration:none;transition:color var(--t)}
+a:hover{color:var(--accent3)}
+code,.mono{font-family:var(--fm);font-size:.875em}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--muted);border-radius:3px}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:var(--nh);background:var(--bg);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2.5rem;transition:background var(--t),border-color var(--t);
+}
+.nav-logo{font-family:var(--fm);font-size:.88rem;font-weight:600;color:var(--text);display:flex;align-items:center;gap:.6rem;cursor:pointer;letter-spacing:-.02em}
+.nav-logo svg{width:26px;height:26px;flex-shrink:0}
+.lo{color:var(--accent)}
+.nav-r{display:flex;align-items:center;gap:.1rem}
+.nav-links{display:flex;align-items:center;gap:.1rem;list-style:none}
+.nav-links a{font-family:var(--fm);font-size:.73rem;color:var(--text2);padding:.28rem .7rem;border-radius:var(--r);transition:all var(--t);letter-spacing:.04em}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.tbtn{background:none;border:1px solid var(--border);color:var(--text2);cursor:pointer;width:30px;height:30px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:.88rem;margin-left:.5rem;transition:all var(--t)}
+.tbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* LAYOUT */
+.page{display:none}
+.page.active{display:block}
+#home.page.active{display:flex;flex-direction:column}
+section{max-width:1080px;margin:0 auto;padding:calc(var(--nh) + 3.5rem) 2.5rem 4rem}
+#home{min-height:100vh;padding-top:0;padding-bottom:0;justify-content:center}
+
+/* HERO */
+.hero-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;min-height:calc(100vh - var(--nh));padding:calc(var(--nh) + 2rem) 0 2rem}
+.eyebrow{font-family:var(--fm);font-size:.66rem;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:.6rem}
+.eyebrow::before{content:'';width:18px;height:1px;background:var(--accent);display:inline-block}
+h1.htitle{font-family:var(--fm);font-size:clamp(2rem,4.2vw,3.3rem);font-weight:600;line-height:1.1;letter-spacing:-.04em;margin-bottom:1rem}
+h1.htitle .pk{color:var(--accent)}
+.hsub{font-size:.88rem;color:var(--text2);max-width:400px;line-height:1.8;margin-bottom:1.8rem}
+.hbtns{display:flex;gap:.6rem;flex-wrap:wrap}
+
+/* BUTTONS */
+.btn{font-family:var(--fm);font-size:.73rem;letter-spacing:.05em;padding:.48rem 1rem;border-radius:var(--r);cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:.4rem;transition:all var(--t);line-height:1}
+.btn-pk{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.btn-pk:hover{background:var(--accent2);border-color:var(--accent2);color:var(--bg);transform:translateY(-1px);box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 28%,transparent)}
+.btn-gh{background:transparent;color:var(--text2);border-color:var(--border)}
+.btn-gh:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+
+/* TERMINAL */
+.term{background:var(--bg2);border:1px solid var(--border);border-radius:6px;overflow:hidden;font-family:var(--fm);font-size:.77rem;box-shadow:0 8px 32px rgba(0,0,0,.3)}
+.tbar{background:var(--bg3);border-bottom:1px solid var(--border);padding:.52rem 1rem;display:flex;align-items:center;gap:.38rem}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.dot.r{background:#c46868}.dot.y{background:#c4a860}.dot.g{background:var(--accent)}
+.ttitle{font-size:.66rem;color:var(--text2);margin-left:.4rem}
+.tbody{padding:1rem 1.2rem;line-height:2.1}
+.tp{color:var(--accent)}.to{color:var(--text2)}.tok{color:var(--green)}.tdim{color:var(--muted)}
+.cursor{display:inline-block;width:6px;height:13px;background:var(--accent);vertical-align:middle;animation:blink 1.1s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:0 -2.5rem;padding:0 2.5rem}
+.stat{padding:1.2rem .5rem;text-align:center;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.sn{font-family:var(--fm);font-size:1.4rem;font-weight:600;color:var(--accent);display:block;line-height:1.2}
+.sl{font-family:var(--fm);font-size:.62rem;color:var(--text2);letter-spacing:.1em;text-transform:uppercase;margin-top:.2rem;display:block}
+
+/* SEC HEADER */
+.sh{margin-bottom:2rem;padding-bottom:.85rem;border-bottom:1px solid var(--border)}
+.sh-lbl{font-family:var(--fm);font-size:.63rem;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin-bottom:.35rem}
+.sh-ttl{font-family:var(--fm);font-size:1.35rem;font-weight:600;letter-spacing:-.02em}
+.sh-dsc{font-size:.83rem;color:var(--text2);margin-top:.28rem}
+
+/* CARDS */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.3rem;transition:border-color var(--t),transform var(--t),box-shadow var(--t)}
+.card:hover{border-color:color-mix(in srgb,var(--accent) 45%,transparent);transform:translateY(-2px);box-shadow:0 5px 20px color-mix(in srgb,var(--accent) 7%,transparent)}
+.badge{font-family:var(--fm);font-size:.63rem;padding:.1rem .42rem;border-radius:2px;border:1px solid var(--border);color:var(--text2)}
+.badge.stable{border-color:var(--accent);color:var(--accent)}
+.badge.beta{border-color:var(--warn);color:var(--warn)}
+
+/* CMD BLOCK */
+.cmd{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:.85rem 1rem;font-family:var(--fm);font-size:.75rem;line-height:1.9;color:var(--text);overflow-x:auto;margin:.5rem 0}
+.cmd .c{color:var(--text2)}.cmd .a{color:var(--accent)}.cmd .w{color:var(--warn)}
+
+/* DOWNLOADS */
+.dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.2rem}
+.dl-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.65rem}
+.dl-name{font-family:var(--fm);font-size:.92rem;font-weight:600}
+.dl-desc{font-size:.81rem;color:var(--text2);line-height:1.55;margin-bottom:.9rem}
+.dl-meta{display:flex;gap:.9rem;font-family:var(--fm);font-size:.66rem;color:var(--text2);margin-bottom:.9rem}
+.dl-act{display:flex;gap:.45rem}
+
+/* PACKAGES */
+.sr{display:flex;gap:.45rem;margin-bottom:1.1rem}
+.sr input{flex:1;background:var(--bg2);border:1px solid var(--border);color:var(--text);font-family:var(--fm);font-size:.78rem;padding:.48rem .85rem;border-radius:var(--r);outline:none;transition:border-color var(--t)}
+.sr input:focus{border-color:var(--accent)}
+.sr input::placeholder{color:var(--muted)}
+table.pt{width:100%;border-collapse:collapse;font-family:var(--fm);font-size:.77rem}
+table.pt th{text-align:left;padding:.42rem .72rem;color:var(--text2);font-weight:400;font-size:.63rem;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--border)}
+table.pt td{padding:.58rem .72rem;border-bottom:1px solid var(--bg3);vertical-align:middle}
+table.pt tr:hover td{background:var(--bg2)}
+.pn{color:var(--accent);font-weight:500}.pv{color:var(--text2)}.pd{color:var(--text)}
+.pdl{background:none;border:1px solid var(--border);color:var(--text2);cursor:pointer;font-family:var(--fm);font-size:.66rem;padding:.17rem .52rem;border-radius:var(--r);transition:all var(--t)}
+.pdl:hover{border-color:var(--accent);color:var(--accent)}
+.pgb{background:none;border:1px solid var(--border);color:var(--text2);cursor:pointer;font-family:var(--fm);font-size:.72rem;padding:.28rem .6rem;border-radius:var(--r);transition:all var(--t);min-width:32px}
+.pgb:hover{border-color:var(--accent);color:var(--accent)}
+.pgb.active{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.pgdot{font-family:var(--fm);font-size:.72rem;color:var(--muted);padding:0 .2rem}
+
+/* WIKI / INSTALL GUIDE */
+.wiki-wrap{display:grid;grid-template-columns:210px 1fr;gap:1.5rem;align-items:start}
+.wiki-side{position:sticky;top:calc(var(--nh) + 1rem);background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.ws-hd{font-family:var(--fm);font-size:.63rem;color:var(--text2);letter-spacing:.1em;text-transform:uppercase;padding:.65rem .88rem;border-bottom:1px solid var(--border);background:var(--bg3)}
+.wg{font-family:var(--fm);font-size:.58rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;padding:.65rem .88rem .18rem}
+.wl{display:block;font-family:var(--fm);font-size:.74rem;color:var(--text2);padding:.4rem .88rem;border-left:2px solid transparent;cursor:pointer;transition:all var(--t)}
+.wl:hover,.wl.active{color:var(--accent);border-left-color:var(--accent);background:var(--bg3)}
+.wiki-body{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.8rem}
+.wiki-body h2{font-family:var(--fm);font-size:1.05rem;font-weight:600;margin-bottom:.85rem;padding-bottom:.55rem;border-bottom:1px solid var(--border)}
+.wiki-body h3{font-family:var(--fm);font-size:.8rem;color:var(--accent);margin:1.2rem 0 .45rem}
+.wiki-body p{font-size:.83rem;color:var(--text2);line-height:1.75;margin-bottom:.65rem}
+.wiki-body ul{padding-left:1.2rem;margin-bottom:.8rem}
+.wiki-body ul li{font-size:.83rem;color:var(--text2);line-height:1.75;margin-bottom:.25rem}
+.wiki-body .note{background:color-mix(in srgb,var(--warn) 8%,var(--bg3));border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);border-radius:var(--r);padding:.7rem 1rem;font-size:.8rem;color:var(--text2);margin:.5rem 0 .8rem;font-family:var(--fm)}
+.wiki-body .note::before{content:'note: ';color:var(--warn)}
+/* step numbers */
+.step{display:flex;gap:1rem;margin-bottom:1.2rem;align-items:flex-start}
+.step-num{font-family:var(--fm);font-size:.7rem;font-weight:600;color:var(--bg);background:var(--accent);width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.1rem}
+.step-body{flex:1}
+.step-title{font-family:var(--fm);font-size:.82rem;color:var(--text);font-weight:500;margin-bottom:.35rem}
+
+/* BLOG */
+.blog-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.bfeat{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.bmeta{display:flex;gap:.8rem;align-items:center;font-family:var(--fm);font-size:.66rem;color:var(--text2);margin-bottom:.65rem}
+.btag{font-family:var(--fm);font-size:.63rem;padding:.1rem .38rem;border-radius:2px;border:1px solid var(--accent);color:var(--accent)}
+.bttl{font-family:var(--fm);font-size:.88rem;font-weight:600;margin-bottom:.42rem;line-height:1.4}
+.bexc{font-size:.78rem;color:var(--text2);line-height:1.6}
+.bimg{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:.66rem;color:var(--muted);min-height:100px}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.ah3{font-family:var(--fm);font-size:.8rem;color:var(--accent);margin-bottom:.45rem;letter-spacing:.03em}
+.ap{font-size:.83rem;color:var(--text2);line-height:1.75;margin-bottom:1.4rem}
+.plist{list-style:none;margin-bottom:1.4rem}
+.plist li{font-family:var(--fm);font-size:.75rem;color:var(--text2);padding:.35rem 0;border-bottom:1px solid var(--bg3);display:flex;align-items:center;gap:.55rem}
+.plist li::before{content:'→';color:var(--accent);font-size:.7rem}
+.stack{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin-bottom:1.4rem}
+.si{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:.6rem .85rem;font-family:var(--fm)}
+.si .k{font-size:.73rem;color:var(--accent)}.si .v{font-size:.66rem;color:var(--text2);margin-top:.08rem}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:1.4rem 2.5rem;display:flex;justify-content:space-between;align-items:center;font-family:var(--fm);font-size:.66rem;color:var(--text2);max-width:none}
+footer a{color:var(--text2)}
+footer a:hover{color:var(--accent)}
+
+/* GLOW */
+.glow{position:absolute;pointer-events:none;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 7%,transparent) 0%,transparent 70%);top:8%;right:-80px;animation:gpulse 7s ease-in-out infinite alternate}
+@keyframes gpulse{from{opacity:.4;transform:scale(1)}to{opacity:.9;transform:scale(1.12)}}
+
+/* ANIM */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.au{animation:fadeUp .5s ease both}.fi{animation:fadeIn .4s ease both}
+.d1{animation-delay:.05s}.d2{animation-delay:.12s}.d3{animation-delay:.2s}.d4{animation-delay:.28s}.d5{animation-delay:.36s}
+.reveal{opacity:0;transform:translateY(13px);transition:opacity .45s ease,transform .45s ease}
+.reveal.on{opacity:1;transform:none}
+
+/* MOBILE */
+@media(max-width:768px){
+  .hero-wrap,.dl-grid,.blog-grid,.about-grid{grid-template-columns:1fr}
+  .bfeat{grid-template-columns:1fr}
+  .wiki-wrap{grid-template-columns:1fr}
+  .wiki-side{position:static}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:none}
+  footer{flex-direction:column;gap:.5rem;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="pg1" cx="50%" cy="70%" r="65%"><stop offset="0%" stop-color="#f0b8c8"/><stop offset="100%" stop-color="#c84870"/></radialGradient>
+        <radialGradient id="pg2" cx="50%" cy="70%" r="65%"><stop offset="0%" stop-color="#f8d0dc"/><stop offset="100%" stop-color="#e06888"/></radialGradient>
+        <radialGradient id="pg3" cx="50%" cy="70%" r="65%"><stop offset="0%" stop-color="#fff0f4"/><stop offset="100%" stop-color="#f090a8"/></radialGradient>
+      </defs>
+      <g opacity=".68">
+        <g transform="rotate(-72 20 26)"><path d="M20,26 C17,20 16,13 20,6 C24,13 23,20 20,26Z" fill="url(#pg1)"/></g>
+        <g transform="rotate(-36 20 26)"><path d="M20,26 C17,20 16,13 20,6 C24,13 23,20 20,26Z" fill="url(#pg1)"/></g>
+        <path d="M20,26 C17,20 16,13 20,6 C24,13 23,20 20,26Z" fill="url(#pg1)"/>
+        <g transform="rotate(36 20 26)"><path d="M20,26 C17,20 16,13 20,6 C24,13 23,20 20,26Z" fill="url(#pg1)"/></g>
+        <g transform="rotate(72 20 26)"><path d="M20,26 C17,20 16,13 20,6 C24,13 23,20 20,26Z" fill="url(#pg1)"/></g>
+      </g>
+      <g opacity=".86">
+        <g transform="rotate(-54 20 25)"><path d="M20,25 C17.5,19.5 17,13.5 20,8 C23,13.5 22.5,19.5 20,25Z" fill="url(#pg2)"/></g>
+        <g transform="rotate(-18 20 25)"><path d="M20,25 C17.5,19.5 17,13.5 20,8 C23,13.5 22.5,19.5 20,25Z" fill="url(#pg2)"/></g>
+        <g transform="rotate(18 20 25)"><path d="M20,25 C17.5,19.5 17,13.5 20,8 C23,13.5 22.5,19.5 20,25Z" fill="url(#pg2)"/></g>
+        <g transform="rotate(54 20 25)"><path d="M20,25 C17.5,19.5 17,13.5 20,8 C23,13.5 22.5,19.5 20,25Z" fill="url(#pg2)"/></g>
+        <g transform="rotate(90 20 25)"><path d="M20,25 C17.5,19.5 17,13.5 20,8 C23,13.5 22.5,19.5 20,25Z" fill="url(#pg2)"/></g>
+      </g>
+      <g transform="rotate(-35 20 24)"><path d="M20,24 C18,19.5 17.5,14.5 20,10 C22.5,14.5 22,19.5 20,24Z" fill="url(#pg3)"/></g>
+      <g transform="rotate(-12 20 24)"><path d="M20,24 C18,19.5 17.5,14.5 20,10 C22.5,14.5 22,19.5 20,24Z" fill="url(#pg3)"/></g>
+      <g transform="rotate(12 20 24)"><path d="M20,24 C18,19.5 17.5,14.5 20,10 C22.5,14.5 22,19.5 20,24Z" fill="url(#pg3)"/></g>
+      <g transform="rotate(35 20 24)"><path d="M20,24 C18,19.5 17.5,14.5 20,10 C22.5,14.5 22,19.5 20,24Z" fill="url(#pg3)"/></g>
+      <circle cx="20" cy="24" r="4.2" fill="#f8d0dc" opacity=".95"/>
+      <circle cx="20" cy="24" r="2.7" fill="#e06888"/>
+      <circle cx="20" cy="21.2" r=".85" fill="#fff0f4"/>
+      <circle cx="22" cy="22.6" r=".85" fill="#fff0f4"/>
+      <circle cx="18" cy="22.6" r=".85" fill="#fff0f4"/>
+    </svg>
+    <span><span class="lo">lotus</span> gnu/linux</span>
+  </div>
+  <div class="nav-r">
+    <ul class="nav-links">
+      <li><a href="#" class="active" onclick="nav(event,'home')">home</a></li>
+      <li><a href="#" onclick="nav(event,'downloads')">downloads</a></li>
+      <li><a href="#" onclick="nav(event,'packages')">packages</a></li>
+      <li><a href="#" onclick="nav(event,'install')">install guide</a></li>
+      <li><a href="#" onclick="nav(event,'wiki')">wiki</a></li>
+      <li><a href="#" onclick="nav(event,'blog')">blog</a></li>
+      <li><a href="#" onclick="nav(event,'about')">about</a></li>
+    </ul>
+    <button class="tbtn" onclick="toggleTheme()">◑</button>
+  </div>
+</nav>
+
+<!-- ══════════════ HOME ══════════════ -->
+<section id="home" class="page active">
+  <div class="glow"></div>
+  <div class="hero-wrap">
+    <div>
+      <div class="eyebrow au d1">linux from scratch — rebuilt</div>
+      <h1 class="htitle au d2">A minimal GNU/Linux<br>built <span class="pk">from source</span></h1>
+      <p class="hsub au d3">Lotus GNU/Linux is a source-based distro built on LFS 12.4. Every package is compiled, tracked, and managed by <code>lpm</code> — the Lotus Package Manager. SIMF philosophy: Simple Is More Functional.</p>
+      <div class="hbtns au d4">
+        <button class="btn btn-pk" onclick="showPage('downloads')">↓ Download</button>
+        <button class="btn btn-gh" onclick="showPage('install')">→ Install Guide</button>
+        <button class="btn btn-gh" onclick="showPage('wiki')">→ Wiki</button>
+      </div>
+    </div>
+    <div class="fi d3">
+      <div class="term">
+        <div class="tbar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="ttitle">root@lotus ~ lpm</span></div>
+        <div class="tbody">
+          <div><span class="tp">root@lotus</span> <span>lpm -bi llvm</span></div>
+          <div class="to">:: Proceed to build <span style="color:var(--text)">llvm</span>? [y/N] <span style="color:var(--text)">y</span></div>
+          <div class="to">:: Checking dependencies... <span class="tok">done</span></div>
+          <div class="to">:: Installing sources... <span class="tok">done</span></div>
+          <div class="to">:: Building <span style="color:var(--text)">llvm</span>...</div>
+          <div id="pbar" class="tdim">   [░░░░░░░░░░░░░░░░░░░░] 0%</div>
+          <div><span class="tp">root@lotus</span> <span class="cursor"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="stats au d5">
+    <div class="stat"><span class="sn">1.0</span><span class="sl">stable release</span></div>
+    <div class="stat"><span class="sn">LFS</span><span class="sl">base system</span></div>
+    <div class="stat"><span class="sn">lpm</span><span class="sl">package manager</span></div>
+    <div class="stat"><span class="sn">SIMF</span><span class="sl">design philosophy</span></div>
+  </div>
+</section>
+
+<!-- ══════════════ DOWNLOADS ══════════════ -->
+<section id="downloads" class="page">
+  <div class="sh reveal"><div class="sh-lbl">get lotus gnu/linux</div><div class="sh-ttl">Downloads</div><div class="sh-dsc">Pre-built ISO images and rootfs tarballs for Lotus GNU/Linux 1.0 Stable.</div></div>
+  <div class="dl-grid reveal">
+    <div class="card">
+      <div class="dl-head"><div class="dl-name">Lotus GNU/Linux ISO</div><span class="badge stable">1.0 stable</span></div>
+      <p class="dl-desc">Bootable ISO with GRUB (BIOS + UEFI). Pre-built system — boot and use immediately, no compilation required.</p>
+      <div class="dl-meta"><span>📦 ~600 MB</span><span>🏗 x86_64</span><span>🔑 SHA256</span></div>
+      <div class="dl-act"><button class="btn btn-pk">↓ Download ISO</button><button class="btn btn-gh">checksum</button></div>
+    </div>
+    <div class="card">
+      <div class="dl-head"><div class="dl-name">RootFS — dinit</div><span class="badge stable">1.0 stable</span></div>
+      <p class="dl-desc">Pre-built root filesystem tarball with dinit. Extract to a partition, configure bootloader, done. Everything already compiled.</p>
+      <div class="dl-meta"><span>📦 ~400 MB</span><span>🏗 x86_64</span><span>🔑 SHA256</span></div>
+      <div class="dl-act"><button class="btn btn-pk">↓ Download RootFS</button><button class="btn btn-gh">checksum</button></div>
+    </div>
+  </div>
+  <div class="reveal">
+    <div style="font-family:var(--fm);font-size:.63rem;color:var(--text2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.55rem">rootfs quick extract</div>
+    <div class="cmd"><span class="c"># download rootfs</span>
+wget https://www.lotuslinux.org/Downloads/lotuslinux-rootfs-dinit-v1.0-stable.tar.xz
+<span class="c"># extract to mounted partition</span>
+tar -xpf lotuslinux-rootfs-dinit-v1.0-stable.tar.xz -C /mnt/lotus
+<span class="c"># all binaries already in /usr/bin, /usr/lib — ready to use</span></div>
+  </div>
+</section>
+
+<!-- ══════════════ PACKAGES ══════════════ -->
+<section id="packages" class="page">
+  <div class="sh reveal"><div class="sh-lbl">lotus package repository</div><div class="sh-ttl">Packages</div><div class="sh-dsc">More than 500 packages from LFS 12.4, BLFS 12.4, and Window managers,Desktop environment,etc... Download PKGBUILD → <code>lpm -bi &lt;name&gt;</code></div></div>
+  <div class="sr reveal">
+    <input type="text" id="ps" placeholder="search packages..." oninput="filterP(this.value)">
+    <select id="pcat" onchange="filterP(document.getElementById('ps').value)" style="background:var(--bg2);border:1px solid var(--border);color:var(--text2);font-family:var(--fm);font-size:.75rem;padding:.42rem .7rem;border-radius:var(--r);outline:none;cursor:pointer">
+      <option value="">all categories</option>
+      <option value="base">base</option>
+      <option value="extra">extra</option>
+      <option value="lotus">lotus</option>
+    </select>
+    <span id="pkg-count" style="font-family:var(--fm);font-size:.72rem;color:var(--text2);padding:.42rem 0;white-space:nowrap">305 packages</span>
+  </div>
+  <div id="pkg-pages" style="display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.8rem;align-items:center"></div>
+  <div class="reveal" style="overflow-x:auto;max-height:600px;overflow-y:auto;border:1px solid var(--border);border-radius:var(--r)">
+    <table class="pt" style="position:relative">
+      <thead style="position:sticky;top:0;background:var(--bg2);z-index:1"><tr><th>name</th><th>version</th><th>src</th><th>description</th><th></th></tr></thead>
+      <tbody id="ptb"></tbody>
+    </table>
+  </div>
+</section>
+
+
+<!-- ══════════════ INSTALL GUIDE ══════════════ -->
+<section id="install" class="page">
+  <div class="sh reveal"><div class="sh-lbl">lotus gnu/linux 1.0 stable</div><div class="sh-ttl">Installation Guide</div><div class="sh-dsc">Assumes familiarity with disk partitioning, chroot environments, and bootloader configuration.</div></div>
+
+  <div class="wiki-wrap reveal">
+    <div class="wiki-side">
+      <div class="ws-hd">contents</div>
+      <a class="wl active" onclick="instShow('req',this)">Requirements</a>
+      <a class="wl" onclick="instShow('part',this)">I. Disk Partitioning</a>
+      <a class="wl" onclick="instShow('rootfs',this)">II. RootFS Install</a>
+      <a class="wl" onclick="instShow('chroot',this)">III. Chroot Prep</a>
+      <a class="wl" onclick="instShow('cfg',this)">IV. System Config</a>
+      <a class="wl" onclick="instShow('final',this)">V. Finalizing</a>
+    </div>
+
+    <div class="wiki-body">
+
+      <!-- Requirements -->
+      <div id="inst-req">
+        <h2>System Requirements</h2>
+        <ul>
+          <li>4 GB or larger USB drive containing the Lotus LiveCD</li>
+          <li>Minimum 10 GB disk space</li>
+          <li>Minimum 2 GB RAM</li>
+          <li>Active internet connection</li>
+        </ul>
+      </div>
+
+      <!-- Partitioning -->
+      <div id="inst-part" style="display:none">
+        <h2>I. Disk Partitioning</h2>
+        <p>Identify your target disk:</p>
+        <div class="cmd">lsblk</div>
+        <p>Start partitioning (assume target disk is <code>/dev/sdX</code>):</p>
+        <div class="cmd">cfdisk /dev/sdX</div>
+        <h3>UEFI — GPT layout</h3>
+        <ul>
+          <li><code>512M</code> — EFI System Partition (type <code>EF00</code>)</li>
+          <li><code>4G</code> — Linux swap (type <code>8200</code>)</li>
+          <li>Remaining — Linux filesystem (type <code>8300</code>)</li>
+        </ul>
+        <h3>BIOS — MBR layout</h3>
+        <ul>
+          <li><code>4G</code> — swap (type <code>82</code>)</li>
+          <li>Remaining — Linux (type <code>83</code>)</li>
+        </ul>
+        <h3>Format the filesystems</h3>
+        <div class="cmd"><span class="c"># UEFI only</span>
+mkfs.vfat -F 32 /dev/sdXa
+mkswap /dev/sdXb &amp;&amp; swapon /dev/sdXb
+mkfs.ext4 /dev/sdXc</div>
+        <h3>Mount partitions</h3>
+        <div class="cmd">mount /dev/sdXc /mnt/lotus
+<span class="c"># UEFI only</span>
+mkdir -p /mnt/lotus/boot/efi
+mount /dev/sdXa /mnt/lotus/boot/efi</div>
+      </div>
+
+      <!-- RootFS -->
+      <div id="inst-rootfs" style="display:none">
+        <h2>II. Root Filesystem Installation</h2>
+        <p>The rootfs is a <strong>pre-built system</strong> — GCC, glibc, LLVM, Python, and all LFS/BLFS packages already compiled and installed in <code>/usr/bin</code>, <code>/usr/lib</code>. No compilation required.</p>
+        <h3>Download rootfs</h3>
+        <div class="cmd">wget https://www.lotuslinux.org/Downloads/lotuslinux-rootfs-dinit-v1.0-stable.tar.xz</div>
+        <h3>Move and extract</h3>
+        <div class="cmd">mv lotuslinux-rootfs-dinit-v1.0-stable.tar.xz /mnt/lotus
+tar -xpf /mnt/lotus/lotuslinux-rootfs-dinit-v1.0-stable.tar.xz -C /mnt/lotus</div>
+        <h3>Prepare networking for chroot</h3>
+        <div class="cmd">cp /etc/resolv.conf /mnt/lotus/etc/</div>
+        <h3>Install LPM</h3>
+        <div class="cmd">cp lpm /mnt/lotus/usr/local/bin/lpm
+chmod +x /mnt/lotus/usr/local/bin/lpm</div>
+      </div>
+
+      <!-- Chroot -->
+      <div id="inst-chroot" style="display:none">
+        <h2>III. Preparing Chroot Environment</h2>
+        <p>Mount virtual filesystems before entering the chroot:</p>
+        <div class="cmd">mount --bind /dev /mnt/lotus/dev
+mount --bind /dev/pts /mnt/lotus/dev/pts
+mount -t proc proc /mnt/lotus/proc
+mount -t sysfs sysfs /mnt/lotus/sys</div>
+        <h3>Enter the new system</h3>
+        <div class="cmd">chroot /mnt/lotus /bin/bash</div>
+      </div>
+
+      <!-- Config -->
+      <div id="inst-cfg" style="display:none">
+        <h2>IV. System Configuration</h2>
+        <p>All commands below run <strong>inside the chroot</strong>.</p>
+
+        <h3>1 — Set timezone</h3>
+        <div class="cmd">ln -sf /usr/share/zoneinfo/Region/City /etc/localtime</div>
+
+        <h3>2 — Configure locale</h3>
+        <p>Edit <code>/etc/locale.gen</code> and uncomment your locale:</p>
+        <div class="cmd"><span class="a">en_US.UTF-8 UTF-8</span></div>
+        <div class="cmd">locale-gen
+echo "LANG=en_US.UTF-8" > /etc/locale.conf</div>
+
+        <h3>3 — Set root password</h3>
+        <div class="cmd">passwd</div>
+
+        <h3>4 — Configure and install kernel (if building manually)</h3>
+        <div class="cmd">cd /usr/src/linux
+make menuconfig
+make
+make modules_install
+make install</div>
+
+        <h3>5 — Install bootloader</h3>
+        <p>UEFI system:</p>
+        <div class="cmd">grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=Lotus
+grub-mkconfig -o /boot/grub/grub.cfg</div>
+        <p>BIOS system:</p>
+        <div class="cmd">grub-install /dev/sdX
+grub-mkconfig -o /boot/grub/grub.cfg</div>
+      </div>
+
+      <!-- Finalizing -->
+      <div id="inst-final" style="display:none">
+        <h2>V. Finalizing Installation</h2>
+        <h3>Exit chroot</h3>
+        <div class="cmd">exit</div>
+        <h3>Unmount all partitions</h3>
+        <div class="cmd">umount -R /mnt/lotus</div>
+        <h3>Disable swap</h3>
+        <div class="cmd">swapoff /dev/sdXb</div>
+        <h3>Reboot</h3>
+        <div class="cmd">reboot</div>
+        <div class="note" style="margin-top:1rem">Remove the installation media before the system reboots to boot into the newly installed Lotus GNU/Linux.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ WIKI ══════════════ -->
+<section id="wiki" class="page">
+  <div class="sh reveal"><div class="sh-lbl">documentation</div><div class="sh-ttl">Wiki</div><div class="sh-dsc">Official docs for configuration, lpm usage, and PKGBUILD format.</div></div>
+  <div class="wiki-wrap reveal">
+    <div class="wiki-side">
+      <div class="ws-hd">contents</div>
+      <div class="wg">package manager</div>
+      <a class="wl active" onclick="wikiShow('lpm',this)">lpm usage</a>
+      <a class="wl" onclick="wikiShow('pkgbuild',this)">PKGBUILD format</a>
+      <div class="wg">system</div>
+      <a class="wl" onclick="wikiShow('kernel',this)">Kernel config</a>
+      <a class="wl" onclick="wikiShow('boot',this)">Bootloader</a>
+      <a class="wl" onclick="wikiShow('network',this)">Networking</a>
+    </div>
+    <div class="wiki-body">
+      <div id="wi-lpm">
+        <h2>lpm — Lotus Package Manager</h2>
+        <p>lpm reads PKGBUILD files and handles downloading, building, and installing packages from source. SIMF philosophy — no unnecessary features, no magic.</p>
+        <h3>Usage</h3>
+        <div class="cmd"><span class="c"># build only</span>
+lpm -b &lt;pkg&gt;
+<span class="c"># install only (must build first)</span>
+lpm -i &lt;pkg&gt;
+<span class="c"># build and install</span>
+lpm -bi &lt;pkg&gt;
+<span class="c"># remove</span>
+lpm -r &lt;pkg&gt;
+<span class="c"># list installed packages</span>
+lpm -l
+<span class="c"># version</span>
+lpm -v</div>
+        <h3>PKGBUILD location</h3>
+        <div class="cmd">/usr/src/lpm/pkgbuild_&lt;pkgname&gt;</div>
+        <h3>DB location</h3>
+        <div class="cmd">/var/lib/lpm/installed</div>
+      </div>
+      <div id="wi-pkgbuild" style="display:none">
+        <h2>PKGBUILD format</h2>
+        <p>A PKGBUILD is a bash script sourced by lpm. Defines metadata, source URLs, <code>build()</code> and <code>package()</code> functions.</p>
+        <h3>Minimal example</h3>
+        <div class="cmd"><span class="a">pkgname</span>=mypkg
+<span class="a">pkgver</span>=1.0.0
+<span class="a">pkgrel</span>=1
+<span class="a">depends</span>="gcc make"
+<span class="a">source</span>="https://example.com/mypkg-${pkgver}.tar.gz"
+
+<span class="a">build</span>() {
+    cd mypkg-${pkgver}
+    ./configure --prefix=/usr
+    make
+}
+
+<span class="a">package</span>() {
+    cd mypkg-${pkgver}
+    make install
+}</div>
+        <h3>Multiple sources</h3>
+        <p><code>source=</code> is the primary tarball — extracted automatically. <code>source2=</code>, <code>source3=</code>... are downloaded alongside, referenced as <code>../filename</code> inside <code>build()</code>.</p>
+      </div>
+      <div id="wi-kernel" style="display:none">
+        <h2>Kernel Configuration</h2>
+        <div class="cmd">lpm -b linux
+<span class="c"># or manually:</span>
+cd /usr/src/linux
+make menuconfig
+make -j$(nproc)
+make modules_install
+make install</div>
+      </div>
+      <div id="wi-boot" style="display:none">
+        <h2>Bootloader</h2>
+        <div class="cmd"><span class="c"># UEFI</span>
+grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=Lotus
+grub-mkconfig -o /boot/grub/grub.cfg
+
+<span class="c"># BIOS</span>
+grub-install /dev/sdX
+grub-mkconfig -o /boot/grub/grub.cfg</div>
+      </div>
+      <div id="wi-network" style="display:none">
+        <h2>Networking</h2>
+        <p>Lotus GNU/Linux uses standard LFS networking configuration.</p>
+        <div class="cmd"><span class="c"># static IP example</span>
+cat > /etc/sysconfig/ifconfig.eth0 &lt;&lt; "EOF"
+ONBOOT=yes
+IFACE=eth0
+SERVICE=ipv4-static
+IP=192.168.1.100
+GATEWAY=192.168.1.1
+PREFIX=24
+BROADCAST=192.168.1.255
+EOF</div>
+        <div class="cmd"><span class="c"># hostname</span>
+echo "lotus" > /etc/hostname</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ BLOG ══════════════ -->
+<section id="blog" class="page">
+  <div class="sh reveal"><div class="sh-lbl">news &amp; updates</div><div class="sh-ttl">Blog</div><div class="sh-dsc">Development updates, release notes, and build guides.</div></div>
+  <div class="blog-grid reveal">
+    <div class="card bfeat" style="cursor:pointer" onclick="openPost('post1')">
+      <div>
+        <div class="bmeta"><span class="btag">release</span><span>2026-02-28</span><span>6 min read</span></div>
+        <div class="bttl">Lotus GNU/Linux 1.0-stable — first public release</div>
+        <p class="bexc">Built in roughly a month by a high school student who decided using Linux wasn't enough — had to understand what's actually running. One LFS build, one custom package manager written mostly from scratch, and here we are.</p>
+        <br><button class="btn btn-gh" style="margin-top:.4rem" onclick="event.stopPropagation();openPost('post1')">read more →</button>
+      </div>
+      <div class="bimg">[ release banner ]</div>
+    </div>
+    <div class="card" style="cursor:pointer" onclick="openPost('post2')">
+      <div class="bmeta"><span class="btag">dev</span><span>2026-02-10</span></div>
+      <div class="bttl">Writing lpm: why a package manager needs to be simple</div>
+      <p class="bexc">The philosophy behind SIMF and how it shaped every decision in lpm's design.</p>
+    </div>
+    <div class="card" style="cursor:pointer" onclick="openPost('post3')">
+      <div class="bmeta"><span class="btag">guide</span><span>2026-01-22</span></div>
+      <div class="bttl">Building LLVM 20 from source on LFS</div>
+      <p class="bexc">LLVM has 4 source tarballs and a complex build. Here's how pkgbuild_llvm handles all of it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ BLOG MODAL ══════════════ -->
+<div id="blog-modal" style="display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.75);backdrop-filter:blur(4px);overflow-y:auto;padding:2rem 1rem">
+  <div style="max-width:720px;margin:0 auto;background:var(--bg2);border:1px solid var(--border);border-radius:6px;position:relative">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg2);z-index:1;border-radius:6px 6px 0 0">
+      <span id="modal-tag" style="font-family:var(--fm);font-size:.68rem"></span>
+      <button onclick="closePost()" style="background:none;border:1px solid var(--border);color:var(--text2);cursor:pointer;font-family:var(--fm);font-size:.75rem;padding:.25rem .7rem;border-radius:var(--r);transition:all var(--t)">✕ close</button>
+    </div>
+    <div id="modal-body" style="padding:2rem 2.5rem;line-height:1.75"></div>
+  </div>
+</div>
+
+<!-- Post data (hidden) -->
+<template id="post1">
+<div style="font-family:var(--fm);font-size:.68rem;color:var(--text2);margin-bottom:1.5rem;display:flex;gap:1rem">
+  <span style="color:var(--accent)">release</span><span>2026-02-28</span><span>6 min read</span>
+</div>
+<h1 style="font-family:var(--fm);font-size:1.4rem;font-weight:600;letter-spacing:-.03em;margin-bottom:1.2rem;line-height:1.2">Lotus GNU/Linux 1.0-stable — First Public Release</h1>
+
+<p style="color:var(--text2);font-size:.88rem;margin-bottom:1rem">Lotus GNU/Linux 1.0-stable is out.</p>
+<p style="color:var(--text2);font-size:.88rem;margin-bottom:1rem">Built in roughly a month — January to February 2026 — by a high school student who decided that just <em>using</em> a Linux distro wasn't enough. Had to understand what's actually running under the hood. One LFS build, one custom package manager written from scratch, and here we are.</p>
+<p style="color:var(--text2);font-size:.88rem;margin-bottom:1.5rem">Is it as polished as Arch? No. Is it as battle-tested as Slackware or Void? Also no. But it's in the same territory — source-based, no-hand-holding, you-control-everything. Built by one person, on one machine, from a book and a lot of compiler output.</p>
+
+<h2 style="font-family:var(--fm);font-size:.95rem;color:var(--accent);margin:1.5rem 0 .6rem">Why build a distro from scratch?</h2>
+<p style="color:var(--text2);font-size:.88rem;margin-bottom:1rem">Honest answer: because I wanted to understand exactly what's running on my machine. Most distros abstract away the build process entirely. You <code style="font-family:var(--fm);font-size:.82em;color:var(--accent3)">apt install</code> something and it works — but you're trusting a chain of people you've never met. LFS breaks that chain.</p>
+
+<h2 style="font-family:var(--fm);font-size:.95rem;color:var(--accent);margin:1.5rem 0 .6rem">lpm — the Lotus Package Manager</h2>
+<p style="color:var(--text2);font-size:.88rem;margin-bottom:.8rem">lpm is the piece I'm most proud of. ~450 lines of bash, handles the full package lifecycle. 80% written by hand, 20% AI-assisted for fixes and edge cases. The design decisions and architecture are deliberate.</p>
+<div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:.85rem 1rem;font-family:var(--fm);font-size:.75rem;line-height:1.9;color:var(--text);margin:.5rem 0 1rem;overflow-x:auto">lpm -b  &lt;pkg&gt;   <span style="color:var(--text2)"># build from source</span>
+lpm -i  &lt;pkg&gt;   <span style="color:var(--text2)"># install</span>
+lpm -bi &lt;pkg&gt;   <span style="color:var(--text2)"># build and install</span>
+lpm -r  &lt;pkg&gt;   <span style="color:var(--text2)"># remove</span>
+lpm -l          <span style="color:var(--text2)"># list installed</span></div>
+
+<h2 style="font-family:var(--fm);font-size:.95rem;color:var(--accent);margin:1.5rem 0 .6rem">What's in 1.0-stable</h2>
+<p style="color:var(--text2);font-size:.88rem;margin-bottom:.8rem">Full LFS 12.4 base + selected BLFS packages — all pre-built, ready to use:</p>
+<div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:.85rem 1rem;font-family:var(--fm);font-size:.75rem;line-height:1.9;color:var(--text2);margin:.5rem 0 1rem">Linux 6.15.x · glibc 2.41 · GCC 15.1 · binutils 2.44
+LLVM 20.1.8 + Clang · rustc 1.89.0
+Python 3.13.5 · CMake 4.1.0 · Ninja 1.12.1
+OpenSSL 3.5.0 · curl 8.15.0 · zlib 1.3.1
+bash 5.x · dinit · coreutils · util-linux</div>
+
+<h2 style="font-family:var(--fm);font-size:.95rem;color:var(--accent);margin:1.5rem 0 .6rem">What's rough around the edges</h2>
+<p style="color:var(--text2);font-size:.88rem;margin-bottom:.5rem">No package repo yet — PKGBUILDs currently local only. That's 1.1 territory.</p>
+<p style="color:var(--text2);font-size:.88rem;margin-bottom:.5rem">No file manifest for proper uninstall tracking — on the roadmap.</p>
+<p style="color:var(--text2);font-size:.88rem;margin-bottom:1rem">Bootstrap gap — packages built before lpm existed aren't in the DB. Full fix comes with a clean install via lpm from day one.</p>
+
+<h2 style="font-family:var(--fm);font-size:.95rem;color:var(--accent);margin:1.5rem 0 .6rem">What's next</h2>
+<p style="color:var(--text2);font-size:.88rem;margin-bottom:.5rem"><strong style="color:var(--text)">1.1</strong> — lotuslinux.org package repo live. PKGBUILDs public. <code style="font-family:var(--fm);font-size:.82em;color:var(--accent3)">lpm -g</code> to fetch.</p>
+<p style="color:var(--text2);font-size:.88rem;margin-bottom:.5rem"><strong style="color:var(--text)">1.2</strong> — File manifest tracking, proper <code style="font-family:var(--fm);font-size:.82em;color:var(--accent3)">lpm -r</code>.</p>
+<p style="color:var(--text2);font-size:.88rem;margin-bottom:1.5rem"><strong style="color:var(--text)">2.0</strong> — 100% lpm-native system. No bootstrap gap, no exceptions.</p>
+
+<p style="color:var(--muted);font-family:var(--fm);font-size:.75rem;border-top:1px solid var(--border);padding-top:1rem">It's been a long build. Literally. One month, one machine, one person on a school chair.<br>— Lotus GNU/Linux dev</p>
+</template>
+
+<template id="post2">
+<div style="font-family:var(--fm);font-size:.68rem;color:var(--text2);margin-bottom:1.5rem;display:flex;gap:1rem">
+  <span style="color:var(--accent)">dev</span><span>2026-02-10</span><span>4 min read</span>
+</div>
+<h1 style="font-family:var(--fm);font-size:1.4rem;font-weight:600;letter-spacing:-.03em;margin-bottom:1.2rem;line-height:1.2">Writing lpm: why a package manager needs to be simple</h1>
+
+<p style="color:var(--text2);font-size:.88rem;margin-bottom:1rem">When I started building Lotus GNU/Linux on top of LFS, the first real problem I hit was: how do I track what's installed? LFS gives you a fully working system but no package manager — you compile everything by hand and hope you remember what you did.</p>
+
+<h2 style="font-family:var(--fm);font-size:.95rem;color:var(--accent);margin:1.5rem 0 .6rem">The SIMF philosophy</h2>
+<p style="color:var(--text2);font-size:.88rem;margin-bottom:1rem">SIMF — Simple Is More Functional. Every feature in lpm asks one question: does this actually need to exist? If the answer isn't a clear yes, it doesn't get built.</p>
+<p style="color:var(--text2);font-size:.88rem;margin-bottom:1rem">Most package managers are enormous. pacman, apt, dnf — they have dependency resolvers, conflict detection, transaction rollback, database sync, mirrors, GPG verification. All of that is useful. None of it is what I needed right now.</p>
+
+<h2 style="font-family:var(--fm);font-size:.95rem;color:var(--accent);margin:1.5rem 0 .6rem">What lpm actually does</h2>
+<p style="color:var(--text2);font-size:.88rem;margin-bottom:.8rem">lpm sources a PKGBUILD file, downloads declared sources, extracts the primary tarball, calls <code style="font-family:var(--fm);font-size:.82em;color:var(--accent3)">build()</code>, then <code style="font-family:var(--fm);font-size:.82em;color:var(--accent3)">package()</code>. That's it. No daemon, no lock files, no network sync. ~450 lines of bash.</p>
+<p style="color:var(--text2);font-size:.88rem;margin-bottom:1rem">The DB is literally a text file — one package name per line at <code style="font-family:var(--fm);font-size:.82em;color:var(--accent3)">/var/lib/lpm/installed</code>. Checking if something is installed is a <code style="font-family:var(--fm);font-size:.82em;color:var(--accent3)">grep</code>.</p>
+
+<h2 style="font-family:var(--fm);font-size:.95rem;color:var(--accent);margin:1.5rem 0 .6rem">The multiple-sources problem</h2>
+<p style="color:var(--text2);font-size:.88rem;margin-bottom:1rem">LLVM needs 4 tarballs. The solution: <code style="font-family:var(--fm);font-size:.82em;color:var(--accent3)">source=</code> is primary (extracted automatically), <code style="font-family:var(--fm);font-size:.82em;color:var(--accent3)">source2=</code> through <code style="font-family:var(--fm);font-size:.82em;color:var(--accent3)">sourceN=</code> land alongside. The build() function references them as <code style="font-family:var(--fm);font-size:.82em;color:var(--accent3)">../tarball.tar.xz</code> — exactly how the BLFS book describes it, just automated.</p>
+
+<p style="color:var(--muted);font-family:var(--fm);font-size:.75rem;border-top:1px solid var(--border);padding-top:1rem;margin-top:1.5rem">Simple tools done well beat complex tools done poorly every time.</p>
+</template>
+
+<template id="post3">
+<div style="font-family:var(--fm);font-size:.68rem;color:var(--text2);margin-bottom:1.5rem;display:flex;gap:1rem">
+  <span style="color:var(--accent)">guide</span><span>2026-01-22</span><span>5 min read</span>
+</div>
+<h1 style="font-family:var(--fm);font-size:1.4rem;font-weight:600;letter-spacing:-.03em;margin-bottom:1.2rem;line-height:1.2">Building LLVM 20 from source on LFS</h1>
+
+<p style="color:var(--text2);font-size:.88rem;margin-bottom:1rem">LLVM is one of the more complex builds you'll encounter on LFS/BLFS. Four source tarballs, cmake-based, takes ~13 SBU. Here's how pkgbuild_llvm handles it and what to watch out for.</p>
+
+<h2 style="font-family:var(--fm);font-size:.95rem;color:var(--accent);margin:1.5rem 0 .6rem">The four tarballs</h2>
+<div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:.85rem 1rem;font-family:var(--fm);font-size:.75rem;line-height:1.9;color:var(--text2);margin:.5rem 0 1rem">source  = llvm-20.1.8.src.tar.xz          <span style="color:var(--text)">← primary, extracted</span>
+source2 = llvm-cmake-20.1.8.src.tar.xz     <span style="color:var(--text)">← cmake modules</span>
+source3 = llvm-third-party-20.1.8.src.tar.xz
+source4 = clang-20.1.8.src.tar.xz          <span style="color:var(--text)">← goes into tools/</span></div>
+
+<h2 style="font-family:var(--fm);font-size:.95rem;color:var(--accent);margin:1.5rem 0 .6rem">Key steps in build()</h2>
+<p style="color:var(--text2);font-size:.88rem;margin-bottom:.8rem">After extracting cmake and third-party alongside, two <code style="font-family:var(--fm);font-size:.82em;color:var(--accent3)">sed</code> commands repoint the build system at the versioned directory names — without this LLVM looks for <code style="font-family:var(--fm);font-size:.82em;color:var(--accent3)">../cmake</code> and fails:</p>
+<div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:.85rem 1rem;font-family:var(--fm);font-size:.75rem;line-height:1.9;color:var(--text);margin:.5rem 0 1rem;overflow-x:auto">sed '/LLVM_COMMON_CMAKE_UTILS/s@../<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2b48464a404e6b48464a404e06191b051a051305585948">[email&#160;protected]</a>@' -i CMakeLists.txt
+sed '/LLVM_THIRD_PARTY_DIR/s@../<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="85f1edecf7e1a8f5e4f7f1fcc5f1edecf7e1a8f5e4f7f1fca8b7b5abb4abbdabf6f7e6">[email&#160;protected]</a>@' \
+    -i cmake/modules/HandleLLVMOptions.cmake</div>
+<p style="color:var(--text2);font-size:.88rem;margin-bottom:.8rem">Clang goes into <code style="font-family:var(--fm);font-size:.82em;color:var(--accent3)">tools/clang</code> so LLVM picks it up automatically during the build. Python scripts need fixing for LFS (python3 not python). FileCheck needs to be a tool not a utility for rustc later.</p>
+
+<h2 style="font-family:var(--fm);font-size:.95rem;color:var(--accent);margin:1.5rem 0 .6rem">cmake flags that matter</h2>
+<div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:.85rem 1rem;font-family:var(--fm);font-size:.75rem;line-height:1.9;color:var(--text2);margin:.5rem 0 1rem">LLVM_BUILD_LLVM_DYLIB=ON   <span style="color:var(--text)">← one shared lib instead of 60 static</span>
+LLVM_LINK_LLVM_DYLIB=ON    <span style="color:var(--text)">← tools link against it</span>
+LLVM_ENABLE_RTTI=ON        <span style="color:var(--text)">← required by Mesa</span>
+LLVM_TARGETS_TO_BUILD="host;AMDGPU"  <span style="color:var(--text)">← skip unused targets</span></div>
+
+<p style="color:var(--muted);font-family:var(--fm);font-size:.75rem;border-top:1px solid var(--border);padding-top:1rem;margin-top:1.5rem">Estimated build time: ~13 SBU at parallelism=8. Get a coffee.</p>
+</template>
+
+<!-- ══════════════ ABOUT ══════════════ -->
+<section id="about" class="page">
+  <div class="sh reveal"><div class="sh-lbl">the project</div><div class="sh-ttl">About</div></div>
+  <div class="about-grid reveal">
+    <div>
+      <div class="ah3">what is lotus gnu/linux</div>
+      <p class="ap">A personal Linux distribution built entirely from source using Linux From Scratch 12.4. Every package compiled, tracked, and managed through <code>lpm</code>. Built by a high school student in January–February 2026.</p>
+      <div class="ah3">design philosophy</div>
+      <ul class="plist">
+        <li>SIMF — Simple Is More Functional</li>
+        <li>Everything from source, no binary blobs</li>
+        <li>lpm is the only package manager</li>
+        <li>No unnecessary dependencies</li>
+        <li>The user is in full control</li>
+      </ul>
+      <div class="ah3">roadmap</div>
+      <ul class="plist">
+        <li>1.0 — Base system + lpm stable ✓</li>
+        <li>1.1 — Package repo at lotuslinux.org</li>
+        <li>1.2 — lpm -g (fetch pkgbuild from repo)</li>
+        <li>2.0 — Full 100% lpm-native system</li>
+      </ul>
+    </div>
+    <div>
+      <div class="ah3">system stack</div>
+      <div class="stack">
+        <div class="si"><div class="k">base</div><div class="v">Linux From Scratch 12.4</div></div>
+        <div class="si"><div class="k">kernel</div><div class="v">Linux 6.15.x</div></div>
+        <div class="si"><div class="k">libc</div><div class="v">glibc 2.41</div></div>
+        <div class="si"><div class="k">compiler</div><div class="v">GCC 15.1 / LLVM 20.1.8</div></div>
+        <div class="si"><div class="k">pkgmgr</div><div class="v">lpm 0.1-stable</div></div>
+        <div class="si"><div class="k">init</div><div class="v">dinit</div></div>
+        <div class="si"><div class="k">shell</div><div class="v">bash 5.x</div></div>
+        <div class="si"><div class="k">arch</div><div class="v">x86_64</div></div>
+      </div>
+      <div class="ah3" style="margin-top:1rem">contact &amp; source</div>
+      <p class="ap" style="font-family:var(--fm);font-size:.76rem;line-height:2.1">
+        github: <a href="#">github.com/lotuslinux</a><br>
+        email:&nbsp;&nbsp;<a href="#"><span class="__cf_email__" data-cfemail="dfbcb0b1abbebcab9fb3b0abaaacb3b6b1aaa7f1b0adb8">[email&#160;protected]</span></a><br>
+        web:&nbsp;&nbsp;&nbsp;&nbsp;<a href="#">www.lotuslinux.org</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Lotus GNU/Linux</span>
+  <span style="display:flex;gap:1.4rem"><a href="#">github</a><a href="#">wiki</a><a href="#">packages</a><a href="#">install guide</a></span>
+  <span style="font-family:var(--fm)">lpm 0.1-stable</span>
+</footer>
+
+<script>
+(function(){
+var PKG_DATA = [
+  // ── base (LFS 12.4) ─────────────────────────────────────────────────────
+  ["man-pages",                "6.15",        "base",  "Man page documentation"],
+  ["iana-etc",                 "20250807",    "base",  "/etc/services and /etc/protocols"],
+  ["glibc",                    "2.42",        "base",  "GNU C Library"],
+  ["zlib",                     "1.3.1",       "base",  "Compression library"],
+  ["bzip2",                    "1.0.8",       "base",  "Block-sorting file compressor"],
+  ["xz",                       "5.8.1",       "base",  "XZ and LZMA compression"],
+  ["lz4",                      "1.10.0",      "base",  "Fast LZ compression algorithm"],
+  ["zstd",                     "1.5.7",       "base",  "Fast real-time compression"],
+  ["file",                     "5.46",        "base",  "File type identification"],
+  ["readline",                 "8.3",         "base",  "Command line editing library"],
+  ["m4",                       "1.4.20",      "base",  "Macro processor"],
+  ["bc",                       "7.0.3",       "base",  "Arbitrary precision numeric processing"],
+  ["flex",                     "2.6.4",       "base",  "Fast lexical analyzer generator"],
+  ["tcl",                      "8.6.16",      "base",  "Tool Command Language"],
+  ["expect",                   "5.45.4",      "base",  "Programmed dialogue with interactive programs"],
+  ["dejagnu",                  "1.6.3",       "base",  "Framework for testing programs"],
+  ["pkgconf",                  "2.5.1",       "base",  "Package configuration utility"],
+  ["binutils",                 "2.45",        "base",  "GNU binary utilities"],
+  ["gmp",                      "6.3.0",       "base",  "GNU multiple precision arithmetic library"],
+  ["mpfr",                     "4.2.2",       "base",  "Multiple precision floating-point library"],
+  ["mpc",                      "1.3.1",       "base",  "C library for complex numbers"],
+  ["attr",                     "2.5.2",       "base",  "Extended attribute utilities"],
+  ["acl",                      "2.3.2",       "base",  "Access control list utilities"],
+  ["libcap",                   "2.76",        "base",  "POSIX capabilities library"],
+  ["libxcrypt",                "4.4.38",      "base",  "Extended crypt library"],
+  ["shadow",                   "4.18.0",      "base",  "Password and account management"],
+  ["gcc",                      "15.2.0",      "base",  "GNU Compiler Collection"],
+  ["ncurses",                  "6.5",         "base",  "Terminal handling library"],
+  ["sed",                      "4.9",         "base",  "Stream editor"],
+  ["psmisc",                   "23.7",        "base",  "Utilities using the proc filesystem"],
+  ["gettext",                  "0.26",        "base",  "Internationalization utilities"],
+  ["bison",                    "3.8.2",       "base",  "Parser generator"],
+  ["grep",                     "3.12",        "base",  "Pattern matching utility"],
+  ["bash",                     "5.3",         "base",  "GNU Bourne Again Shell"],
+  ["libtool",                  "2.5.4",       "base",  "Generic library support script"],
+  ["gdbm",                     "1.26",        "base",  "GNU database routines"],
+  ["gperf",                    "3.3",         "base",  "Perfect hash function generator"],
+  ["expat",                    "2.7.1",       "base",  "XML parser library"],
+  ["inetutils",                "2.6",         "base",  "Basic networking utilities"],
+  ["less",                     "679",         "base",  "Text file viewer"],
+  ["perl",                     "5.42.0",      "base",  "Practical Extraction and Report Language"],
+  ["xml-parser",               "2.47",        "base",  "Perl XML parsing module"],
+  ["intltool",                 "0.51.0",      "base",  "Internationalisation tool collection"],
+  ["autoconf",                 "2.72",        "base",  "Automatic configure script builder"],
+  ["automake",                 "1.18.1",      "base",  "Tool for creating Makefiles"],
+  ["openssl",                  "3.5.2",       "base",  "TLS/SSL and crypto library"],
+  ["elfutils",                 "0.193",       "base",  "Utilities for ELF files"],
+  ["libffi",                   "3.5.2",       "base",  "Foreign function interface library"],
+  ["python3",                  "3.13.7",      "base",  "Python programming language"],
+  ["ninja",                    "1.13.1",      "base",  "Small fast build system"],
+  ["meson",                    "1.8.3",       "base",  "Build system"],
+  ["kmod",                     "34.2",        "base",  "Kernel module utilities"],
+  ["coreutils",                "9.7",         "base",  "Basic file and text manipulation utilities"],
+  ["diffutils",                "3.12",        "base",  "File comparison utilities"],
+  ["gawk",                     "5.3.2",       "base",  "Pattern scanning and processing"],
+  ["findutils",                "4.10.0",      "base",  "Basic directory searching utilities"],
+  ["groff",                    "1.23.0",      "base",  "GNU troff text formatting system"],
+  ["grub",                     "2.12",        "base",  "GRand Unified Bootloader"],
+  ["gzip",                     "1.14",        "base",  "GNU compression utility"],
+  ["iproute2",                 "6.16.0",      "base",  "IP networking utilities"],
+  ["kbd",                      "2.8.0",       "base",  "Keyboard utilities"],
+  ["libpipeline",              "1.5.8",       "base",  "Pipeline manipulation library"],
+  ["make",                     "4.4.1",       "base",  "Build automation tool"],
+  ["patch",                    "2.8",         "base",  "Apply patch files"],
+  ["tar",                      "1.35",        "base",  "Tape archiver"],
+  ["texinfo",                  "7.2",         "base",  "GNU documentation system"],
+  ["vim",                      "9.1.1629",    "base",  "Vi IMproved text editor"],
+  ["udev",                     "257.8",       "base",  "Dynamic device management"],
+  ["man-db",                   "2.13.1",      "base",  "Man page database and viewer"],
+  ["procps-ng",                "4.0.5",       "base",  "Process monitoring utilities"],
+  ["util-linux",               "2.41.1",      "base",  "Miscellaneous system utilities"],
+  ["e2fsprogs",                "1.47.3",      "base",  "Ext2/3/4 filesystem utilities"],
+  ["sysklogd",                 "2.7.2",       "base",  "System logging daemon"],
+  ["dinit",                 "0.20.0",        "base",  "Lightweight service manager and init system."],
+  ["lfs-bootscripts",          "20250827",    "base",  "LFS system boot scripts"],
+  ["linux",                    "6.16.1",      "base",  "The Linux kernel"],
+
+  // ── extra (BLFS 12.4) ────────────────────────────────────────────────────
+  ["make-ca",                  "1.16.1",      "extra", "Certificate authority bundle"],
+  ["cracklib",                 "2.10.3",      "extra", "Password checking library"],
+  ["gnupg",                    "2.4.8",       "extra", "GNU Privacy Guard"],
+  ["gnutls",                   "3.8.10",      "extra", "TLS/SSL library"],
+  ["iptables",                 "1.8.11",      "extra", "Firewall administration tool"],
+  ["linux-pam",                "1.7.1",       "extra", "Linux Pluggable Authentication Modules"],
+  ["nettle",                   "3.10.2",      "extra", "Low-level cryptographic library"],
+  ["nss",                      "3.115",       "extra", "Network Security Services"],
+  ["openssh",                  "10.0p1",      "extra", "OpenSSH connectivity tools"],
+  ["p11-kit",                  "0.25.5",      "extra", "PKCS#11 module loading library"],
+  ["polkit",                   "126",         "extra", "Policy framework for privileges"],
+  ["doas",                     "6.8.x",       "extra", "Execute commands as another user"],
+  ["cyrus-sasl",               "2.1.28",      "extra", "SASL authentication library"],
+  ["stunnel",                  "5.75",        "extra", "SSL tunneling wrapper"],
+  ["btrfs-progs",              "6.16",        "extra", "Btrfs filesystem utilities"],
+  ["dosfstools",               "4.2",         "extra", "FAT filesystem utilities"],
+  ["fuse",                     "3.17.4",      "extra", "Filesystem in userspace"],
+  ["lvm2",                     "2.03.34",     "extra", "Logical volume management"],
+  ["ntfs-3g",                  "2022.10.3",   "extra", "NTFS filesystem driver"],
+  ["parted",                   "3.6",         "extra", "Disk partition editor"],
+  ["gptfdisk",                 "1.0.10",      "extra", "GPT disk partitioning tool"],
+  ["efivar",                   "39",          "extra", "EFI variable utilities"],
+  ["efibootmgr",               "18",          "extra", "EFI boot manager"],
+  ["xfsprogs",                 "6.15.0",      "extra", "XFS filesystem utilities"],
+  ["mdadm",                    "4.4",         "extra", "MD RAID management"],
+  ["smartmontools",            "7.5",         "extra", "S.M.A.R.T. monitoring tools"],
+  ["emacs",                    "30.2",        "extra", "GNU Emacs text editor"],
+  ["nano",                     "8.6",         "extra", "Small friendly text editor"],
+  ["gedit",                    "48.1",        "extra", "GNOME text editor"],
+  ["mousepad",                 "0.6.5",       "extra", "Xfce text editor"],
+  ["bluefish",                 "2.2.17",      "extra", "Web development editor"],
+  ["zsh",                      "5.9",         "extra", "Z shell"],
+  ["dash",                     "0.5.12",      "extra", "POSIX-compliant shell"],
+  ["tcsh",                     "6.24.16",     "extra", "TENEX C shell"],
+  ["glib2",                    "2.84.4",      "extra", "Low-level core library"],
+  ["boost",                    "1.89.0",      "extra", "C++ libraries"],
+  ["icu",                      "77.1",        "extra", "International Components for Unicode"],
+  ["libxml2",                  "2.14.5",      "extra", "XML parser library"],
+  ["libxslt",                  "1.1.43",      "extra", "XSL transformations library"],
+  ["pcre2",                    "10.45",       "extra", "Perl compatible regular expressions"],
+  ["wayland",                  "1.24.0",      "extra", "Wayland display server protocol"],
+  ["wayland-protocols",        "1.45",        "extra", "Wayland protocol extensions"],
+  ["dbus",                     "1.16.2",      "extra", "Message bus system"],
+  ["libssh2",                  "1.11.1",      "extra", "SSH2 protocol library"],
+  ["libuv",                    "1.51.0",      "extra", "Multi-platform async I/O library"],
+  ["json-c",                   "0.18",        "extra", "JSON implementation in C"],
+  ["libarchive",               "3.8.1",       "extra", "Multi-format archive library"],
+  ["libseccomp",               "2.6.0",       "extra", "Seccomp filtering library"],
+  ["libyaml",                  "0.2.5",       "extra", "YAML parser library"],
+  ["jansson",                  "2.14.1",      "extra", "JSON library in C"],
+  ["libassuan",                "3.0.2",       "extra", "IPC library for GnuPG"],
+  ["libgcrypt",                "1.11.2",      "extra", "Cryptographic library"],
+  ["libgpg-error",             "1.55",        "extra", "GnuPG error library"],
+  ["libksba",                  "1.6.7",       "extra", "X.509 library"],
+  ["npth",                     "1.8",         "extra", "New portable threads library"],
+  ["nspr",                     "4.37",        "extra", "Netscape Portable Runtime"],
+  ["popt",                     "1.19",        "extra", "Command line option parsing library"],
+  ["talloc",                   "2.4.3",       "extra", "Hierarchical memory allocation library"],
+  ["elogind",                  "255.17",      "extra", "Standalone logind daemon"],
+  ["freetype",                 "2.13.3",      "extra", "Font rendering library"],
+  ["fontconfig",               "2.17.1",      "extra", "Font configuration library"],
+  ["harfbuzz",                 "11.4.1",      "extra", "Text shaping engine"],
+  ["libpng",                   "1.6.50",      "extra", "PNG image library"],
+  ["libjpeg-turbo",            "3.0.1",       "extra", "JPEG image library"],
+  ["libtiff",                  "4.7.0",       "extra", "TIFF image library"],
+  ["libwebp",                  "1.6.0",       "extra", "WebP image library"],
+  ["pixman",                   "0.46.4",      "extra", "Pixel manipulation library"],
+  ["cairo",                    "1.18.4",      "extra", "2D graphics library"],
+  ["pango",                    "1.56.4",      "extra", "Text layout and rendering library"],
+  ["librsvg",                  "2.61.0",      "extra", "SVG rendering library"],
+  ["poppler",                  "25.08.0",     "extra", "PDF rendering library"],
+  ["fribidi",                  "1.0.16",      "extra", "Unicode bidirectional algorithm"],
+  ["graphite2",                "1.3.14",      "extra", "Smart font rendering"],
+  ["libjxl",                   "0.11.1",      "extra", "JPEG XL image library"],
+  ["libavif",                  "1.3.0",       "extra", "AVIF image library"],
+  ["opencv",                   "4.12.0",      "extra", "Computer vision library"],
+  ["imagemagick",              "7.1.2",       "extra", "Image manipulation tools"],
+  ["acpid",                    "2.0.34",      "extra", "ACPI event daemon"],
+  ["bluez",                    "5.83",        "extra", "Bluetooth protocol stack"],
+  ["colord",                   "1.4.8",       "extra", "Color management daemon"],
+  ["gpm",                      "1.20.7",      "extra", "Console mouse support"],
+  ["logrotate",                "3.22.0",      "extra", "Log rotation utility"],
+  ["upower",                   "1.90.9",      "extra", "Power management daemon"],
+  ["udisks",                   "2.10.2",      "extra", "Disk management service"],
+  ["7zip",                     "25.01",       "extra", "7-Zip archiver"],
+  ["mc",                       "4.8.33",      "extra", "GNU Midnight Commander"],
+  ["pciutils",                 "3.14.0",      "extra", "PCI device utilities"],
+  ["usbutils",                 "018",         "extra", "USB device utilities"],
+  ["hdparm",                   "9.65",        "extra", "Hard disk parameter utility"],
+  ["lm-sensors",               "3.6.2",       "extra", "Hardware monitoring utilities"],
+  ["at",                       "3.2.5",       "extra", "Job scheduler"],
+  ["fcron",                    "3.4.0",       "extra", "Cron daemon"],
+  ["autofs",                   "5.1.9",       "extra", "Automount daemon"],
+  ["modemmanager",             "1.24.2",      "extra", "Mobile broadband manager"],
+  ["networkmanager",           "1.54.0",      "extra", "Network connection manager"],
+  ["power-profiles-daemon",    "0.30",        "extra", "Power profile manager"],
+  ["sysstat",                  "12.7.8",      "extra", "System performance tools"],
+  ["cmake",                    "4.1.0",       "extra", "Cross-platform build system"],
+  ["git",                      "2.50.1",      "extra", "Distributed version control system"],
+  ["llvm",                     "20.1.8",      "extra", "LLVM compiler infrastructure + Clang"],
+  ["lua",                      "5.4.8",       "extra", "Lightweight scripting language"],
+  ["nasm",                     "2.16.03",     "extra", "Netwide Assembler"],
+  ["rustc",                    "1.89.0",      "extra", "Rust programming language compiler"],
+  ["gdb",                      "16.3",        "extra", "GNU debugger"],
+  ["valgrind",                 "3.25.1",      "extra", "Memory debugging tools"],
+  ["vala",                     "0.56.18",     "extra", "C#-like language for GObject"],
+  ["doxygen",                  "1.14.0",      "extra", "Source code documentation generator"],
+  ["php",                      "8.4.11",      "extra", "PHP scripting language"],
+  ["ruby",                     "3.4.5",       "extra", "Ruby programming language"],
+  ["nodejs",                   "22.18.0",     "extra", "JavaScript runtime"],
+  ["subversion",               "1.14.5",      "extra", "Version control system"],
+  ["mercurial",                "7.1",         "extra", "Distributed version control"],
+  ["swig",                     "4.3.1",       "extra", "Interface compiler"],
+  ["yasm",                     "1.3.0",       "extra", "Modular assembler"],
+  ["guile",                    "3.0.10",      "extra", "GNU extension language"],
+  ["dhcpcd",                   "10.2.4",      "extra", "DHCP client daemon"],
+  ["wpa_supplicant",           "2.11",        "extra", "WPA/WPA2 supplicant"],
+  ["iw",                       "6.9",         "extra", "Wireless configuration tool"],
+  ["wget",                     "1.25.0",      "extra", "Network file downloader"],
+  ["curl",                     "8.15.0",      "extra", "Data transfer tool"],
+  ["nmap",                     "7.98",        "extra", "Network exploration tool"],
+  ["rsync",                    "3.4.1",       "extra", "Fast remote file copy"],
+  ["avahi",                    "0.8",         "extra", "mDNS/DNS-SD implementation"],
+  ["wireshark",                "4.4.8",       "extra", "Network protocol analyzer"],
+  ["samba",                    "4.22.4",      "extra", "SMB/CIFS file sharing"],
+  ["nfs-utils",                "2.8.3",       "extra", "NFS utilities"],
+  ["net-tools",                "2.10",        "extra", "Network configuration tools"],
+  ["ntp",                      "4.2.8p18",    "extra", "Network time protocol daemon"],
+  ["bridge-utils",             "1.7.1",       "extra", "Network bridge utilities"],
+  ["traceroute",               "2.1.6",       "extra", "Network routing tracer"],
+  ["whois",                    "5.6.4",       "extra", "WHOIS lookup tool"],
+  ["bind-utils",               "9.20.12",     "extra", "DNS utilities"],
+  ["c-ares",                   "1.34.5",      "extra", "Async DNS resolver library"],
+  ["xorg-server",              "21.1.16",     "extra", "X.Org display server"],
+  ["mesa",                     "25.1.6",      "extra", "OpenGL/Vulkan implementation"],
+  ["libinput",                 "1.28.1",      "extra", "Input device library"],
+  ["xwayland",                 "24.1.6",      "extra", "X server for Wayland"],
+  ["weston",                   "14.0.4",      "extra", "Reference Wayland compositor"],
+  ["libxkbcommon",             "1.11.0",      "extra", "XKB keyboard library"],
+  ["libdrm",                   "2.4.124",     "extra", "Direct rendering manager library"],
+  ["vulkan-loader",            "1.4.321",     "extra", "Vulkan ICD loader"],
+  ["gtk3",                     "3.24.49",     "extra", "GTK3 widget toolkit"],
+  ["gtk4",                     "4.18.5",      "extra", "GTK4 widget toolkit"],
+  ["gdk-pixbuf",               "2.42.12",     "extra", "Image loading library"],
+  ["at-spi2-core",             "2.56.4",      "extra", "Accessibility toolkit"],
+  ["gsettings-desktop-schemas","48.0",        "extra", "GSettings schemas"],
+  ["adwaita-icon-theme",       "48.0",        "extra", "GNOME icon theme"],
+  ["alsa-lib",                 "1.2.14",      "extra", "ALSA sound library"],
+  ["alsa-utils",               "1.2.14",      "extra", "ALSA sound utilities"],
+  ["pipewire",                 "1.4.4",       "extra", "Audio/video processing server"],
+  ["wireplumber",              "0.5.10",      "extra", "PipeWire session manager"],
+  ["pulseaudio",               "17.0",        "extra", "Sound server"],
+  ["flac",                     "1.5.0",       "extra", "Free lossless audio codec"],
+  ["libvorbis",                "1.3.7",       "extra", "Vorbis audio codec"],
+  ["libopus",                  "1.5.2",       "extra", "Opus audio codec"],
+  ["ffmpeg",                   "7.1.1",       "extra", "Audio/video processing tools"],
+  ["x264",                     "20240401",    "extra", "H.264 encoder"],
+  ["x265",                     "4.1",         "extra", "H.265/HEVC encoder"],
+  ["libvpx",                   "1.15.1",      "extra", "VP8/VP9 codec"],
+  ["aom",                      "3.12.1",      "extra", "AV1 codec"],
+  ["gstreamer",                "1.26.3",      "extra", "Multimedia framework"],
+  ["gst-plugins-base",         "1.26.3",      "extra", "GStreamer base plugins"],
+  ["gst-plugins-good",         "1.26.3",      "extra", "GStreamer good plugins"],
+  ["firefox",                  "140.2.0",     "extra", "Mozilla Firefox web browser"],
+  ["thunderbird",              "140.2.0",     "extra", "Mozilla Thunderbird email client"],
+  ["vlc",                      "3.0.21",      "extra", "VLC media player"],
+  ["gimp",                     "3.0.4",       "extra", "GNU Image Manipulation Program"],
+  ["libreoffice",              "25.2.6.3",    "extra", "LibreOffice office suite"],
+  ["mpv",                      "0.40.0",      "extra", "Media player"],
+  ["transmission",             "4.0.6",       "extra", "BitTorrent client"],
+  ["inkscape",                 "1.4.2",       "extra", "Vector graphics editor"],
+  ["blender",                  "4.4.3",       "extra", "3D creation suite"],
+  ["audacity",                 "3.7.3",       "extra", "Audio editor"],
+  ["obs-studio",               "31.0.3",      "extra", "Video recording and streaming"],
+  ["keepassxc",                "2.7.9",       "extra", "Password manager"],
+  ["wine",                     "10.13",       "extra", "Windows compatibility layer"],
+
+  // ── lotus (Third-party packages,Window managers,Desktop Environment) ─────────────────────────────────────
+  ["qt6",                      "6.9.2",       "lotus", "Qt6 application framework"],
+  ["kf6",                      "6.16.0",      "lotus", "KDE Frameworks 6"],
+  ["plasma-desktop",           "6.4.3",       "lotus", "KDE Plasma desktop"],
+  ["plasma-nm",                "6.4.3",       "lotus", "NetworkManager applet for Plasma"],
+  ["plasma-pa",                "6.4.3",       "lotus", "PulseAudio applet for Plasma"],
+  ["kwin",                     "6.4.3",       "lotus", "KDE window manager"],
+  ["kscreen",                  "6.4.3",       "lotus", "KDE screen management"],
+  ["powerdevil",               "6.4.3",       "lotus", "KDE power management"],
+  ["bluedevil",                "6.4.3",       "lotus", "KDE Bluetooth integration"],
+  ["plasma-workspace",         "6.4.3",       "lotus", "KDE Plasma workspace"],
+  ["breeze",                   "6.4.3",       "lotus", "KDE Breeze theme"],
+  ["sddm",                     "0.21.0",      "lotus", "QML-based display manager"],
+  ["systemsettings",           "6.4.3",       "lotus", "KDE system settings"],
+  ["dolphin",                  "25.08.0",     "lotus", "KDE file manager"],
+  ["konsole",                  "25.08.0",     "lotus", "KDE terminal emulator"],
+  ["kate",                     "25.08.0",     "lotus", "KDE text editor"],
+  ["gwenview",                 "25.08.0",     "lotus", "KDE image viewer"],
+  ["okular",                   "25.08.0",     "lotus", "KDE document viewer"],
+  ["spectacle",                "25.08.0",     "lotus", "KDE screenshot tool"],
+  ["ark",                      "25.08.0",     "lotus", "KDE archive manager"],
+  ["kcalc",                    "25.08.0",     "lotus", "KDE calculator"],
+  ["kdeconnect",               "25.08.0",     "lotus", "KDE Connect for mobile devices"],
+  ["discover",                 "6.4.3",       "lotus", "KDE software center"],
+  ["kdenlive",                 "25.08.0",     "lotus", "KDE video editor"],
+  ["krita",                    "5.2.9",       "lotus", "KDE digital painting"],
+  ["ktorrent",                 "24.12.3",     "lotus", "KDE BitTorrent client"],
+  ["kmail",                    "25.08.0",     "lotus", "KDE email client"],
+  ["kdevelop",                 "25.08.0",     "lotus", "KDE IDE"],
+  ["lpm",                      "0.1",  "lotus", "Lotus Package Manager"],
+  ["lwm",                      "0.1",  "lotus", "Lotus Window Manager"],
+  ["hyprland", "0", "lotus", "Dynamic tiling Wayland compositor."],
+ ["waybar", "0", "lotus", "Customizable Wayland status bar."],
+ ["sway", "0", "lotus", "i3-compatible Wayland compositor."],
+ ["neofetch", "7.1.0", "lotus", "Command-line system information tool."],
+
+[ "xfce4-panel", "0", "lotus", "Panel for the Xfce desktop."],
+["xfce4-session", "0", "lotus", "Session manager for Xfce."],
+["xfce4-settings", "0", "lotus", "Settings manager for Xfce."],
+["xfce4-appfinder", "0", "lotus", "Application launcher for Xfce."],
+["xfce4-power-manager", "0", "lotus", "Power manager for Xfce."],
+["xfce4-terminal", "0", "lotus", "Terminal emulator for Xfce."],
+["xfce4-notifyd", "0", "lotus", "Notification daemon for Xfce."],
+["xfce4-screenshooter", "0", "lotus", "Screenshot tool for Xfce."],
+["xfce4-taskmanager", "0", "lotus", "Task manager for Xfce."],
+["xfce4-systemload-plugin", "0", "lotus", "System load plugin for Xfce panel."],
+["xfce4-whiskermenu-plugin", "0", "lotus", "Application menu plugin for Xfce panel."],
+
+["lxde-common", "0", "lotus", "Common files for LXDE."],
+["lxsession", "0", "lotus", "Session manager for LXDE."],
+["lxpanel", "0", "lotus", "Panel for LXDE desktop."],
+["pcmanfm", "0", "lotus", "File manager for LXDE."],
+["openbox", "0", "lotus", "Lightweight stacking window manager."],
+["lxappearance", "0", "lotus", "GTK theme switcher."],
+["lxinput", "0", "lotus", "Input configuration tool for LXDE."],
+["lxrandr", "0", "lotus", "Monitor configuration tool for LXDE."],
+["lxterminal", "0", "lotus", "Terminal emulator for LXDE."],
+
+["lxqt-core", "0", "lotus", "Core components of LXQt desktop."],
+["lxqt-panel", "0", "lotus", "Panel for LXQt desktop."],
+["lxqt-session", "0", "lotus", "Session manager for LXQt."],
+["lxqt-config", "0", "lotus", "Configuration tools for LXQt."],
+["pcmanfm-qt", "0", "lotus", "Qt file manager for LXQt."],
+["lxqt-terminal", "0", "lotus", "Terminal emulator for LXQt."],
+["lxqt-runner", "0", "lotus", "Application launcher for LXQt."],
+["lxqt-powermanagement", "0", "lotus", "Power manager for LXQt."]
+]
+var PPP=20,page=1,filtered=PKG_DATA.slice();
+var SC={'base':'var(--accent)','extra':'var(--green)','lotus':'#a0b8e8'};
+
+function pkgRender(){
+  var tb=document.getElementById('ptb');
+  if(!tb)return;
+  var s=(page-1)*PPP,e=s+PPP,rows=filtered.slice(s,e);
+  tb.innerHTML=rows.map(function(r){
+    var c=SC[r[2]]||'var(--text2)';
+    return '<tr><td class="pn">'+r[0]+'</td><td class="pv">'+r[1]+'</td>'
+      +'<td style="padding:.5rem .4rem"><span style="font-family:var(--fm);font-size:.6rem;padding:.08rem .35rem;border-radius:2px;border:1px solid '+c+';color:'+c+'">'+r[2]+'</span></td>'
+      +'<td class="pd">'+r[3]+'</td>'
+      +'<td><button class="pdl">&#8595; pkgbuild</button></td></tr>';
+  }).join('');
+  var el=document.getElementById('pkg-count');
+  if(el)el.textContent=filtered.length+' packages';
+  var pg=document.getElementById('pkg-pages');
+  if(!pg)return;
+  var pages=Math.ceil(filtered.length/PPP);
+  var s2=Math.max(1,page-3),e2=Math.min(pages,s2+6);
+  if(e2-s2<6)s2=Math.max(1,e2-6);
+  var h='';
+  if(s2>1)h+='<button class="pgb" onclick="pkgGo(1)">1</button><span class="pgdot">…</span>';
+  for(var i=s2;i<=e2;i++)h+='<button class="pgb'+(i===page?' active':'')+'" onclick="pkgGo('+i+')">'+i+'</button>';
+  if(e2<pages)h+='<span class="pgdot">…</span><button class="pgb" onclick="pkgGo('+pages+')">'+pages+'</button>';
+  pg.innerHTML=h;
+}
+window.pkgGo=function(p){
+  page=p;pkgRender();
+  var el=document.getElementById('packages');
+  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+};
+window.filterP=function(q){
+  var cat=document.getElementById('pcat');
+  var cv=cat?cat.value:'';
+  q=(q||'').toLowerCase();
+  filtered=PKG_DATA.filter(function(r){
+    var mq=!q||(r[0]+r[1]+r[2]+r[3]).toLowerCase().indexOf(q)>=0;
+    var mc=!cv||r[2]===cv;
+    return mq&&mc;
+  });
+  page=1;pkgRender();
+};
+window.showPage=function(id){
+  document.querySelectorAll('.page').forEach(function(p){p.style.display='none';});
+  var pg=document.getElementById(id);
+  if(pg)pg.style.display='block';
+  document.querySelectorAll('nav a').forEach(function(a){
+    a.classList.remove('active');
+    var oc=a.getAttribute('onclick')||'';
+    if(oc.indexOf("'"+id+"'")>=0)a.classList.add('active');
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='packages')pkgRender();
+};
+window.nav=function(e,id){e.preventDefault();window.showPage(id);};
+window.toggleTheme=function(){
+  var h=document.documentElement;
+  var dark=h.getAttribute('data-theme')==='dark';
+  h.setAttribute('data-theme',dark?'light':'dark');
+  var btn=document.querySelector('.tbtn');
+  if(btn)btn.textContent=dark?'◐':'◑';
+};
+window.wikiShow=function(id,el){
+  document.querySelectorAll('.wiki-body > div').forEach(function(d){d.style.display='none';});
+  var t=document.getElementById('wi-'+id);
+  if(t)t.style.display='block';
+  document.querySelectorAll('#wiki .wl').forEach(function(a){a.classList.remove('active');});
+  if(el)el.classList.add('active');
+};
+window.instShow=function(id,el){
+  document.querySelectorAll('#install .wiki-body > div').forEach(function(d){d.style.display='none';});
+  var t=document.getElementById('inst-'+id);
+  if(t)t.style.display='block';
+  document.querySelectorAll('#install .wl').forEach(function(a){a.classList.remove('active');});
+  if(el)el.classList.add('active');
+};
+window.openPost=function(id){
+  var tpl=document.getElementById(id);
+  if(!tpl)return;
+  document.getElementById('modal-body').innerHTML=tpl.innerHTML;
+  var tags={post1:'release',post2:'dev',post3:'guide'};
+  document.getElementById('modal-tag').innerHTML='<span style="font-family:var(--fm);font-size:.65rem;padding:.1rem .4rem;border-radius:2px;border:1px solid var(--accent);color:var(--accent)">'+(tags[id]||'')+'</span>';
+  var m=document.getElementById('blog-modal');
+  m.style.display='block';
+  document.body.style.overflow='hidden';
+};
+window.closePost=function(){
+  document.getElementById('blog-modal').style.display='none';
+  document.body.style.overflow='';
+};
+document.getElementById('blog-modal').addEventListener('click',function(e){if(e.target===this)window.closePost();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')window.closePost();});
+var obs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('on');});
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+setTimeout(function(){document.querySelectorAll('#home .reveal').forEach(function(el){el.classList.add('on');});},100);
+(function(){
+  var p=0;var el=document.getElementById('pbar');
+  if(!el)return;
+  var iv=setInterval(function(){
+    p+=1;
+    if(p>100){clearInterval(iv);el.innerHTML='   <span style="color:var(--green)">[&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;] done</span>';return;}
+    var f=Math.floor(p/5);
+    el.textContent='   ['+'█'.repeat(f)+'░'.repeat(20-f)+'] '+p+'%';
+  },60);
+})();
+})();
+</script>
+</body>
+</html>
