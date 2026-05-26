@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180" role="img" aria-label="Lotus Linux logo">
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#f08cc9"/><stop offset="1" stop-color="#b78cf7"/></linearGradient></defs>
+<text x="20" y="120" font-size="82" font-family="Segoe Script, cursive" fill="url(#g)">Lotus Linux</text>
+</svg>
